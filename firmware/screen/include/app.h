@@ -1,0 +1,253 @@
+// What the screen does: gestures, menu, calibrations, cycle with the doser. No hardware needed, tested by test/logic.cpp.
+#pragma once
+#include <stdlib.h>
+#include "scale.h"
+#include "doser.h"
+#include "link.h"
+#include "grinder.h"
+#include "prediction.h"
+
+enum class Geste : uint8_t { RIEN, APPUI, COURT, LONG, TRES_LONG };
+struct Bouton {                             // 15 ms debounce
+  Geste pas(bool brut, uint32_t t) {
+    if (brut != avant) { avant = brut; tBrut = t; }
+    if (avant != bas && t - tBrut >= 15) {
+      bas = avant;
+      if (bas) { tBas = t; dit = 0; return Geste::APPUI; }
+      return dit ? Geste::RIEN : Geste::COURT;
+    }
+    if (bas && dit == 0 && t - tBas > 600) { dit = 1; return Geste::LONG; }
+    if (bas && dit == 1 && t - tBas > 2000) { dit = 2; return Geste::TRES_LONG; }
+    return Geste::RIEN;
+  }
+  void mange() { dit = 3; }                 // the press has already stopped the grinder
+private:
+  bool avant = false, bas = false; uint8_t dit = 0; uint32_t tBrut = 0, tBas = 0;
+};
+
+struct Reglages {                           // saved as is: change VERSION if the layout changes
+  static constexpr uint16_t VERSION = 2;
+  uint16_t version = VERSION;
+  int16_t vitesse = 1100, dose = 180;       // rpm, tenths of a gram
+  uint8_t support = 0, trDoseur = 12;       // support: 0 tray, 1 fork
+  bool avecDoseur = false, inverse = false, appaire = false;
+  uint8_t mac[6] = {};
+  float pas[2] = {0, 0}, impTour = 0, gTour = 1.3f;
+  bool auPoids = true;                      // without a doser: the grinder stops by itself at the dose
+  float gMoulin = .065f, delai[2] = {1, 2}, retention = .2f; uint8_t doses[2] = {};   // learned at each dose: g per grinder turn, s between the stop order and the end of the fall (grinder alone, doser), g released by the knocker
+};
+
+enum class Vue : uint8_t { PESEE, MENU, REGLAGE, BALANCE, VITESSE, APPAIRAGE };
+enum class Cycle : uint8_t { REPOS, LANCE, DOSE, POIDS, PURGE, PESE, KNOCKER };
+enum Ligne : uint8_t { L_MODE, L_DOSE, L_SUPPORT, L_BALANCE, L_VITESSE, L_APPAIRAGE, L_TR_DOSEUR, L_RETOUR, NB_LIGNES };
+
+struct Appli {
+  static constexpr uint32_t PURGE_MS = 6000, SOMBRE_MS = 45000, NOIR_MS = 300000;
+  Reglages r;
+  Moulin m;
+  Balance b;
+  Prevision p;
+  Vue vue = Vue::PESEE;
+  Cycle cycle = Cycle::REPOS;
+  int ligne = 0, etape = 0, masse = 100;
+  const char *message = ""; uint32_t tMessage = 0;
+  bool aEnregistrer = false;
+  Compte compte; uint32_t tCompte = 0; bool compteVu = false;
+  Ordre sortie; bool aEnvoyer = false;      // sortie: the main program sends it, then sets aEnvoyer back to false
+
+  void charge() { m.consigne = r.vitesse; m.impTour = r.impTour; m.inverse = r.inverse; b.pas = r.pas[r.support]; }
+  bool doseurVu(uint32_t t) const { return compteVu && t - tCompte < LIAISON_PERDUE_MS; }
+  bool radio() const { return r.avecDoseur || vue == Vue::APPAIRAGE; }
+  uint16_t doseDixiemes() const { return (uint16_t)(r.dose / r.gTour + .5f); }
+  float cible() const { return r.dose / 10.f - r.retention; }          // in the cup before the knocker tap
+  float debit() const { return p.debit(toursParSeconde()); }
+  // Weight expected if stopped now. Grinder alone: the faster it runs, the longer it takes to stop. Doser: the faster it runs, the faster it empties.
+  float prevu() const { return p.g + debit() * r.delai[r.avecDoseur] * allure(); }
+  float avancement() const { return surPoids && !p.perdue ? p.g / cible() : cycle == Cycle::POIDS ? b.poids() / cible() : compte.dixiemes / (doseDixiemes() + 1.f); }
+  bool attendKnocker() const { return cycle == Cycle::KNOCKER && w2 - w1 < .05f; }
+  int veille(uint32_t t) const { return t - tActif < SOMBRE_MS ? 0 : t - tActif < NOIR_MS ? 1 : 2; }
+  void dit(const char *s, uint32_t t) { message = s; tMessage = t; }
+  void recoit(const Compte &c, const uint8_t *mac, uint32_t t) {
+    if (vue == Vue::APPAIRAGE) { memcpy(r.mac, mac, 6); r.appaire = r.avecDoseur = aEnregistrer = true; vue = Vue::MENU; dit("Doser paired", t); }
+    else if (!r.appaire || memcmp(r.mac, mac, 6)) return;
+    compte = c; tCompte = t; compteVu = true;
+  }
+
+  void molette(int n, uint32_t t) {
+    bool noir = veille(t) == 2; tActif = t; if (noir) return;
+    switch (vue) {
+      case Vue::PESEE: r.vitesse = m.consigne = borne(r.vitesse + 25 * n, Moulin::TR_MIN, Moulin::TR_MAX); aEnregistrer = true; break;
+      case Vue::MENU: ligne = borne(ligne + n, 0, NB_LIGNES - 1); break;
+      case Vue::BALANCE: if (etape == 1) masse = borne(masse + 10 * n, 20, 500); break;
+      case Vue::REGLAGE:
+        aEnregistrer = true;
+        if (ligne == L_DOSE) r.dose = borne(r.dose + 5 * n, 50, 600); else r.trDoseur = borne(r.trDoseur + n, Doseur::TR_MIN, Doseur::TR_MAX);
+        break;
+      default:;
+    }
+  }
+  void geste(Geste g, uint32_t t) {
+    if (g == Geste::RIEN) return;
+    if (g == Geste::APPUI) { avale = veille(t) == 2; tActif = t; return; }
+    tActif = t; if (avale) return;          // the first press only wakes the screen
+    if (g == Geste::TRES_LONG) { if (vue == Vue::PESEE && !m.tourne()) { vue = Vue::MENU; ligne = 0; } return; }
+    if (g == Geste::LONG) {
+      if (vue == Vue::PESEE) tare(t); else { m.force = -1; charge(); vue = vue == Vue::MENU ? Vue::PESEE : Vue::MENU; }
+      return;
+    }
+    switch (vue) {
+      case Vue::PESEE: if (m.etat == EtatMoulin::PANNE_DEPART) m.acquitte(); else lance(t); break;
+      case Vue::MENU: choisit(t); break;
+      case Vue::REGLAGE: vue = Vue::MENU; break;
+      case Vue::APPAIRAGE: vue = Vue::MENU; break;
+      case Vue::BALANCE:
+        if (!b.presente(t)) dit("No scale", t);
+        else if (!b.stable) dit("Wait for a steady weight", t);
+        else if (etape == 0) { b.tare(); etape = 1; }
+        else if (b.etalonne(masse)) { r.pas[r.support] = b.pas; aEnregistrer = true; vue = Vue::MENU; dit("Scale calibrated", t); }
+        else dit("No weight seen: check the wiring", t);
+        break;
+      case Vue::VITESSE:
+        if (etape) break;
+        m.impTour = 0; m.inverse = false; m.force = 0; somme = 0; nb = 0; etape = 1; tEtape = t; m.demarre(t);
+        break;
+    }
+  }
+  // after m.pas(), about every 20 ms
+  void pas(uint32_t t) {
+    if (m.tourne() || cycle != Cycle::REPOS) tActif = t;
+    if (b.presente(t) && fabsf(b.poids() - poidsVu) > 1) { poidsVu = b.poids(); tActif = t; }
+    if (vue == Vue::VITESSE && etape) etalonneVitesse(t);
+    if (vue == Vue::APPAIRAGE) { if (t - tEtape > 30000) { vue = Vue::MENU; dit("No doser found", t); } else envoie(Type::APPAIRAGE, 200, t); }
+    switch (cycle) {
+      case Cycle::REPOS: if (coupures) envoieArret(t); break;
+      case Cycle::LANCE:
+        envoie(Type::ARRET, 200, t);        // repeated while the motor starts: arms the doser even if a message is lost
+        if (m.etat == EtatMoulin::MARCHE && t - tEtape > 500) { cycle = Cycle::DOSE; tEtape = t; aTourne = false; hzPlein = 0; }
+        else if (m.etat != EtatMoulin::DEMARRE && m.etat != EtatMoulin::MARCHE) stoppe();
+        break;
+      case Cycle::DOSE: {
+        hzPlein = fmaxf(hzPlein, m.hz);
+        if (m.etat != EtatMoulin::MARCHE || m.hz < hzPlein * .45f) { dit("Grinder slowed: dose stopped", t); stoppe(); break; }   // original button or jammed burrs: no more beans
+        envoie(Type::MARCHE, 500, t);
+        Etat e = (Etat)compte.etat;
+        bool actif = e == Etat::MARCHE || e == Etat::RECUL;
+        bool predit = surPoids && suit(t);
+        if (predit) { retient(); finDose(nullptr, t); }
+        else if (surPoids && aTourne && (p.perdue || !p.parti) && compte.dixiemes >= doseDixiemes()) finDose(nullptr, t);     // scale lost or cup beside it: the dose ends on the turn count; aTourne: before it, the count belongs to the previous dose
+        else if (!doseurVu(t)) finDose("Doser lost", t);
+        else if (actif) aTourne = true;
+        else if (aTourne || t - tEtape > 2500) finDose(e == Etat::BLOQUE ? "Doser jammed" : e == Etat::BATTERIE ? "Doser battery empty" : !aTourne ? "Doser does not start" : compte.dixiemes + 1 < doseDixiemes() ? "Dose interrupted" : nullptr, t);
+        break;
+      }
+      case Cycle::POIDS:
+        if (m.etat == EtatMoulin::DEMARRE) break;
+        if (m.etat == EtatMoulin::PANNE_DEPART) cycle = Cycle::REPOS;
+        else if (m.etat != EtatMoulin::MARCHE) pese(t);                                              // stopped by hand
+        else if (suit(t)) { if (!p.perdue) retient(); m.arrete(t); pese(t); }
+        else if (!p.parti || p.perdue || p.g < 3 || p.g > gCoule + .5f) { tCoule = t; gCoule = p.g; }
+        else if (t - tCoule > 5000) { dit("No more beans", t); m.arrete(t); pese(t); }
+        break;
+      case Cycle::PURGE:
+        if (coupures) envoieArret(t);
+        if (m.etat != EtatMoulin::MARCHE) { coupe = complete = false; pese(t); }                     // stopped by hand: nothing to learn
+        else if (t - tEtape > PURGE_MS) { m.arrete(t); pese(t); }
+        break;
+      case Cycle::PESE:
+        if (m.etat == EtatMoulin::MARCHE || t - tEtape > 15000) cycle = Cycle::REPOS;
+        else if (m.etat == EtatMoulin::ARRET && t - tEtape > 2000 && b.presente(t) && b.pas > 0 && b.stable) {
+          w1 = w2 = b.poids();
+          if (coupe && qCoupe > .05f) {
+            float &d = r.delai[r.avecDoseur], vu = (w1 - gCoupe) / qCoupe;
+            bool loin = r.doses[r.avecDoseur] > 2 && fabsf(vu - d) > .4f * d, ignore = loin && !ecart; ecart = loin;      // a single outlier does not count: beans ran out just before the stop
+            if (vu > -1 && vu < 8 && !ignore) { uint8_t &n = r.doses[r.avecDoseur]; if (n < 4) n++; d = fminf(6, fmaxf(.1f, d + (vu - d) / n)); if (!r.avecDoseur) r.gMoulin += (gptCoupe - r.gMoulin) * .5f; aEnregistrer = true; }
+          }
+          float g = compte.dixiemes ? (w1 + r.retention) * 10 / compte.dixiemes : 0;
+          if (complete && g > r.gTour * .5f && g < r.gTour * 2) { r.gTour += (g - r.gTour) * .5f; aEnregistrer = true; }   // no container or container moved: ignored
+          cycle = surPoids && w1 > 1 ? Cycle::KNOCKER : Cycle::REPOS; tEtape = t;
+        }
+        break;
+      case Cycle::KNOCKER: {                  // the weight jump after the tap gives the retention
+        float saut = b.poids() - w1;
+        if (m.tourne() || !b.presente(t) || (b.stable && (saut < -1 || saut > .7f)) || t - tEtape > 20000) finKnocker();     // stable: the shock of the tap does not count
+        else if (b.stable) w2 = b.poids();
+        break;
+      }
+    }
+  }
+
+private:
+  static int borne(int v, int a, int z) { return v < a ? a : v > z ? z : v; }
+  void tare(uint32_t t) { if (b.presente(t)) { b.tare(); dit("Tare", t); } else dit("No scale", t); }
+  void envoie(Type y, uint32_t periode, uint32_t t) {
+    if (y == sortie.type && t - tEnvoi < periode) return;
+    sortie.type = y; sortie.tr_min = r.trDoseur; sortie.dose_dixiemes = doseDixiemes() * (surPoids ? 6 : 5) / 5; tEnvoi = t; aEnvoyer = true;
+  }
+  void envoieArret(uint32_t t) { bool a = aEnvoyer; aEnvoyer = false; envoie(Type::ARRET, 100, t); if (aEnvoyer) coupures--; aEnvoyer |= a; }
+  void stoppe() { coupures = 5; cycle = Cycle::REPOS; }
+  void finDose(const char *s, uint32_t t) { complete = !s; if (s) dit(s, t); coupures = 5; cycle = Cycle::PURGE; tEtape = t; }
+  void lance(uint32_t t) {
+    if (cycle == Cycle::KNOCKER) finKnocker();
+    if (m.tourne() || m.etat != EtatMoulin::ARRET || cycle != Cycle::REPOS) return;     // while weighing, a late press does not restart
+    if (r.avecDoseur && !doseurVu(t)) { dit("No doser: press its button", t); return; }
+    surPoids = (r.avecDoseur || r.auPoids) && b.presente(t) && b.pas > 0 && !b.sature; coupe = complete = false; compte.dixiemes = 0;
+    p.debut(r.avecDoseur ? r.gTour : r.gMoulin); mesuresVues = b.mesures; tSuit = tMesure = tCoule = tSous = t;
+    if (r.avecDoseur) { cycle = Cycle::LANCE; tEtape = t; coupures = 0; }
+    else if (surPoids) cycle = Cycle::POIDS;
+    else if (r.auPoids) dit("No scale: stop by hand", t);
+    if (b.presente(t)) b.tare();
+    m.demarre(t);
+  }
+  float toursParSeconde() const { return r.avecDoseur ? (compte.mesure ? compte.mesure + .5f : 0) / 60 : m.hz / (m.impTour > 0 ? m.impTour : 24); }
+  float allure() const { float v = r.vitesse / 1100.f; return .5f + .5f * (r.avecDoseur ? 1 / v : v); }   // assumed: half of the delay follows the speed, learning corrects it
+  void pese(uint32_t t) { cycle = Cycle::PESE; tEtape = t; }
+  void retient() { coupe = true; gCoupe = p.g; qCoupe = debit() * allure(); gptCoupe = p.gpt; }
+  // Tracks the falling coffee; true when it is time to stop.
+  bool suit(uint32_t t) {
+    bool avant = p.perdue; p.avance(toursParSeconde(), (t - tSuit) / 1000.f); tSuit = t;
+    if (b.mesures != mesuresVues) { p.pese((b.brut - b.zero) * b.pas, b.poids(), (t - tMesure) / 1000.f); mesuresVues = b.mesures; tMesure = t; }
+    if (!b.presente(t) || b.sature) p.perdue = true;
+    if (p.perdue && !avant) dit(r.avecDoseur ? "Weight disturbed: dosing by turns" : "Weight disturbed: stop by hand", t);
+    if (!p.perdue) return p.parti && prevu() >= cible();
+    if (r.avecDoseur || !b.presente(t) || b.poids() < cible() || b.poids() > cible() + 5) tSous = t;   // fallback without prediction: dose seen for 0.5 s in a row
+    return t - tSous > 500;
+  }
+  void finKnocker() {
+    float k = w2 - w1; cycle = Cycle::REPOS;
+    if (k > .05f && k < .6f) { r.retention = fminf(.5f, fmaxf(.05f, r.retention + (k - r.retention) * .4f)); aEnregistrer = true; }   // no jump: knocker not tapped, nothing to learn
+  }
+  void choisit(uint32_t t) {
+    etape = 0; tEtape = t;
+    switch (ligne) {
+      case L_MODE:                            // manual, by weight, doser if paired
+        if (r.avecDoseur) r.avecDoseur = r.auPoids = false; else if (!r.auPoids) r.auPoids = true; else if (r.appaire) r.avecDoseur = true; else r.auPoids = false;
+        aEnregistrer = true; break;
+      case L_SUPPORT: r.support ^= 1; b.pas = r.pas[r.support]; aEnregistrer = true; break;
+      case L_DOSE: case L_TR_DOSEUR: vue = Vue::REGLAGE; break;
+      case L_BALANCE: vue = Vue::BALANCE; break;
+      case L_VITESSE: vue = Vue::VITESSE; break;
+      case L_APPAIRAGE: vue = Vue::APPAIRAGE; break;
+      default: vue = Vue::PESEE;
+    }
+  }
+  // The grinder runs from 800 to 1400 rpm: both ends of the command give the pulses per turn and the direction.
+  void etalonneVitesse(uint32_t t) {
+    if (m.etat == EtatMoulin::DEMARRE) { tEtape = t; return; }
+    if (m.etat != EtatMoulin::MARCHE) { if (etape < 3) finVitesse("Calibration interrupted", t); else vue = Vue::MENU; return; }
+    if (etape == 3) return;
+    if (t - tEtape > 4000) { somme += m.hz; nb++; }
+    if (t - tEtape < 6000) return;
+    lu[etape - 1] = somme / nb; somme = 0; nb = 0; tEtape = t;
+    if (etape == 1) { etape = 2; m.force = 1; return; }
+    bool inv = lu[1] < lu[0]; float bas = inv ? lu[1] : lu[0], haut = inv ? lu[0] : lu[1], q = haut / bas;
+    if (q > 1.55f && q < 1.95f) { r.inverse = inv; r.impTour = (bas * 60 / Moulin::TR_MIN + haut * 60 / Moulin::TR_MAX) / 2; aEnregistrer = true; finVitesse("Speed calibrated", t); }
+    else finVitesse("Speed does not follow: check wiring", t);
+    m.arrete(t); etape = 3;
+  }
+  void finVitesse(const char *s, uint32_t t) { dit(s, t); m.force = -1; m.trim = 0; charge(); vue = Vue::MENU; }
+
+  uint32_t tActif = 0, tEtape = 0, tEnvoi = 0, tSuit = 0, tMesure = 0, tCoule = 0, tSous = 0, mesuresVues = 0;
+  float gCoule = 0, gCoupe = 0, qCoupe = 0, gptCoupe = 0, w1 = 0, w2 = 0;
+  float poidsVu = 0, hzPlein = 0, somme = 0, lu[2] = {}; int nb = 0, coupures = 0;
+  bool avale = false, aTourne = false, complete = false, surPoids = false, coupe = false, ecart = false;
+};
