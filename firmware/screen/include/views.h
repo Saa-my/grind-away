@@ -18,7 +18,7 @@ inline void vuePesee(const Appli &a, uint32_t t, Liste &l) {
   l.texte(334, 131, MOYENNE, GRIS, "g");
   uint32_t d = a.m.duree / 1000; snprintf(s, sizeof s, "%u:%02u", (unsigned)(d / 60 % 100), (unsigned)(d % 60));
   l.texte(516, 20, MOYENNE, a.m.tourne() ? BLANC : GRIS, s, true);
-  snprintf(s, sizeof s, "%d", a.m.tourne() && a.m.impTour > 0 ? (a.m.trmin() + 5) / 10 * 10 : a.r.vitesse);
+  if (!a.m.calibre()) strcpy(s, "---"); else snprintf(s, sizeof s, "%d", a.m.tourne() ? (a.m.trmin() + 5) / 10 * 10 : a.r.vitesse);
   l.texte(516, 94, MOYENNE, BLANC, s, true);
   l.texte(516, 144, PETITE, GRIS, "rpm", true);
 
@@ -56,7 +56,7 @@ inline void vueMenu(const Appli &a, uint32_t t, Liste &l) {
     if (i == L_DOSE) { dixieme(s, sizeof s, a.r.dose / 10.f); strcat(s, " g"); }
     if (i == L_SUPPORT) strcpy(s, a.r.support ? "Fork" : "Tray");
     if (i == L_BALANCE) strcpy(s, a.b.pas > 0 ? "done" : "to do");
-    if (i == L_VITESSE) strcpy(s, a.r.impTour > 0 ? "done" : "to do");
+    if (i == L_VITESSE) strcpy(s, a.r.dLent != a.r.dVite ? "done" : "to do");
     if (i == L_APPAIRAGE) strcpy(s, a.r.appaire ? "paired" : "to do");
     if (i == L_TR_DOSEUR) snprintf(s, sizeof s, "%d rpm", a.r.trDoseur);
     l.texte(24, y, PETITE, ici ? BLANC : GRIS, NOMS[i], false, f);
@@ -71,8 +71,9 @@ inline void vueGuide(const Appli &a, uint32_t t, Liste &l) {
     titre = a.r.support ? "Scale, fork" : "Scale, tray";
     if (a.etape) { snprintf(s, sizeof s, "Place %d g, then press", a.masse); un = s; deux = "Turn to change the mass"; } else un = "Empty the support, then press";
   } else if (a.vue == Vue::VITESSE) {
-    titre = "Grinder speed"; un = a.etape ? "Measuring" : "Grinder empty: the motor will run";
-    deux = a.etape == 1 ? "Low speed" : a.etape == 2 ? "High speed" : a.etape ? "Stopping" : "Press to start";
+    static const char *const UN[] = {"Speed knob to its slowest stop", "Measuring the slowest speed", "Speed knob to its fastest stop", "Measuring the fastest speed", "Speed knob to the middle", "Screen looks for both speeds"};
+    titre = a.etape ? "Grinder speed" : "Grinder speed, no beans inside"; un = UN[a.etape];
+    deux = a.etape & 1 ? "Press to stop" : a.m.tourne() ? "Wait: the motor is stopping" : "Then press: the motor will run";
   } else { titre = "Doser"; un = "Hold the doser button for 3 s"; deux = "Searching"; }
   l.texte(24, 24, PETITE, GRIS, titre);
   l.texte(24, 84, PETITE, BLANC, un);

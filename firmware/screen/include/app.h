@@ -26,13 +26,13 @@ private:
 };
 
 struct Reglages {                           // saved as is: change VERSION if the layout changes
-  static constexpr uint16_t VERSION = 2;
+  static constexpr uint16_t VERSION = 3;
   uint16_t version = VERSION;
   int16_t vitesse = 1100, dose = 180;       // rpm, tenths of a gram
   uint8_t support = 0, trDoseur = 12;       // support: 0 tray, 1 fork
-  bool avecDoseur = false, inverse = false, appaire = false;
+  bool avecDoseur = false, appaire = false;
   uint8_t mac[6] = {};
-  float pas[2] = {0, 0}, impTour = 0, gTour = 1.3f;
+  float pas[2] = {0, 0}, impTour = 0, dLent = 0, dVite = 0, hzVite = 0, gTour = 1.3f;
   bool auPoids = true;                      // without a doser: the grinder stops by itself at the dose
   float gMoulin = .065f, delai[2] = {1, 2}, retention = .2f; uint8_t doses[2] = {};   // learned at each dose: g per grinder turn, s between the stop order and the end of the fall (grinder alone, doser), g released by the knocker
 };
@@ -55,7 +55,7 @@ struct Appli {
   Compte compte; uint32_t tCompte = 0; bool compteVu = false;
   Ordre sortie; bool aEnvoyer = false;      // sortie: the main program sends it, then sets aEnvoyer back to false
 
-  void charge() { m.consigne = r.vitesse; m.impTour = r.impTour; m.inverse = r.inverse; b.pas = r.pas[r.support]; }
+  void charge() { m.consigne = r.vitesse; m.impTour = r.impTour; m.dLent = r.dLent; m.dVite = r.dVite; m.hzVite = r.hzVite; b.pas = r.pas[r.support]; }
   bool doseurVu(uint32_t t) const { return compteVu && t - tCompte < LIAISON_PERDUE_MS; }
   bool radio() const { return r.avecDoseur || vue == Vue::APPAIRAGE; }
   uint16_t doseDixiemes() const { return (uint16_t)(r.dose / r.gTour + .5f); }
@@ -76,7 +76,9 @@ struct Appli {
   void molette(int n, uint32_t t) {
     bool noir = veille(t) == 2; tActif = t; if (noir) return;
     switch (vue) {
-      case Vue::PESEE: r.vitesse = m.consigne = borne(r.vitesse + 25 * n, Moulin::TR_MIN, Moulin::TR_MAX); aEnregistrer = true; break;
+      case Vue::PESEE:
+        if (!m.calibre()) { dit("Calibrate speed first", t); break; }       // the original speed knob still drives
+        r.vitesse = m.consigne = borne(r.vitesse + 25 * n, Moulin::TR_MIN, Moulin::TR_MAX); aEnregistrer = true; break;
       case Vue::MENU: ligne = borne(ligne + n, 0, NB_LIGNES - 1); break;
       case Vue::BALANCE: if (etape == 1) masse = borne(masse + 10 * n, 20, 500); break;
       case Vue::REGLAGE:
@@ -108,8 +110,8 @@ struct Appli {
         else dit("No weight seen: check the wiring", t);
         break;
       case Vue::VITESSE:
-        if (etape) break;
-        m.impTour = 0; m.inverse = false; m.force = 0; somme = 0; nb = 0; etape = 1; tEtape = t; m.demarre(t);
+        if (etape & 1 || m.tourne() || m.etat != EtatMoulin::ARRET) break;                   // 0, 2, 4: waiting for a press; 1, 3, 5: motor running
+        m.dLent = m.dVite = m.impTour = 0; m.force = -1; somme = 0; nb = 0; etape++; tEtape = t; m.demarre(t);
         break;
     }
   }
@@ -117,6 +119,9 @@ struct Appli {
   void pas(uint32_t t) {
     if (m.tourne() || cycle != Cycle::REPOS) tActif = t;
     if (b.presente(t) && fabsf(b.poids() - poidsVu) > 1) { poidsVu = b.poids(); tActif = t; }
+    if (!m.tourne()) { if (b.stable) { auRepos = b.moyenne; tRepos = t; } else if (t - tRepos > 1500) auRepos = b.moyenne; }
+    if (m.trop) { m.trop = false; r.impTour = r.dLent = r.dVite = 0; aEnregistrer = true; charge(); dit("Too fast: calibrate speed again", t); }
+    if (m.inattendu) surInattendu(t);
     if (vue == Vue::VITESSE && etape) etalonneVitesse(t);
     if (vue == Vue::APPAIRAGE) { if (t - tEtape > 30000) { vue = Vue::MENU; dit("No doser found", t); } else envoie(Type::APPAIRAGE, 200, t); }
     switch (cycle) {
@@ -190,13 +195,28 @@ private:
     if (cycle == Cycle::KNOCKER) finKnocker();
     if (m.tourne() || m.etat != EtatMoulin::ARRET || cycle != Cycle::REPOS) return;     // while weighing, a late press does not restart
     if (r.avecDoseur && !doseurVu(t)) { dit("No doser: press its button", t); return; }
+    prepare(t);
+    if (b.presente(t)) b.tare();
+    m.demarre(t);
+  }
+  // The motor turns and the screen did not ask for it. From a standstill and at full speed, somebody pressed the red button: same cycle as a press on the screen knob.
+  void surInattendu(uint32_t t) {
+    bool permis = m.franc && m.calibre() && vue == Vue::PESEE && (cycle == Cycle::REPOS || cycle == Cycle::KNOCKER);
+    if (m.etat != EtatMoulin::MARCHE || m.duree > 2500) { m.inattendu = false; return; }       // burrs turned by hand
+    if (permis && m.trmin() < 300) return;
+    m.inattendu = false;
+    if (!permis) { if (vue == Vue::PESEE && (r.avecDoseur || r.auPoids)) dit("Red button: stop by hand", t); return; }
+    if (r.avecDoseur && !doseurVu(t)) { dit("No doser: stop by hand", t); return; }
+    if (cycle == Cycle::KNOCKER) finKnocker();
+    prepare(t);
+    if (b.presente(t)) b.tare(auRepos);     // weight before the rotation: the vibration does not count
+  }
+  void prepare(uint32_t t) {
     surPoids = (r.avecDoseur || r.auPoids) && b.presente(t) && b.pas > 0 && !b.sature; coupe = complete = false; compte.dixiemes = 0;
     p.debut(r.avecDoseur ? r.gTour : r.gMoulin); mesuresVues = b.mesures; tSuit = tMesure = tCoule = tSous = t;
     if (r.avecDoseur) { cycle = Cycle::LANCE; tEtape = t; coupures = 0; }
     else if (surPoids) cycle = Cycle::POIDS;
     else if (r.auPoids) dit("No scale: stop by hand", t);
-    if (b.presente(t)) b.tare();
-    m.demarre(t);
   }
   float toursParSeconde() const { return r.avecDoseur ? (compte.mesure ? compte.mesure + .5f : 0) / 60 : m.hz / (m.impTour > 0 ? m.impTour : 24); }
   float allure() const { float v = r.vitesse / 1100.f; return .5f + .5f * (r.avecDoseur ? 1 / v : v); }   // assumed: half of the delay follows the speed, learning corrects it
@@ -230,24 +250,43 @@ private:
       default: vue = Vue::PESEE;
     }
   }
-  // The grinder runs from 800 to 1400 rpm: both ends of the command give the pulses per turn and the direction.
+  // Runs 1 and 2: the original speed knob drives, and its two mechanical stops give the two limits, 800 and 1400 rpm.
+  // Run 3: the screen drives from half the voltage, slowly, and notes the PWM ratios that give the same two speeds.
   void etalonneVitesse(uint32_t t) {
+    if (!(etape & 1)) return;
     if (m.etat == EtatMoulin::DEMARRE) { tEtape = t; return; }
-    if (m.etat != EtatMoulin::MARCHE) { if (etape < 3) finVitesse("Calibration interrupted", t); else vue = Vue::MENU; return; }
-    if (etape == 3) return;
-    if (t - tEtape > 4000) { somme += m.hz; nb++; }
-    if (t - tEtape < 6000) return;
-    lu[etape - 1] = somme / nb; somme = 0; nb = 0; tEtape = t;
-    if (etape == 1) { etape = 2; m.force = 1; return; }
-    bool inv = lu[1] < lu[0]; float bas = inv ? lu[1] : lu[0], haut = inv ? lu[0] : lu[1], q = haut / bas;
-    if (q > 1.55f && q < 1.95f) { r.inverse = inv; r.impTour = (bas * 60 / Moulin::TR_MIN + haut * 60 / Moulin::TR_MAX) / 2; aEnregistrer = true; finVitesse("Speed calibrated", t); }
-    else finVitesse("Speed does not follow: check wiring", t);
-    m.arrete(t); etape = 3;
+    if (m.etat != EtatMoulin::MARCHE) { finVitesse("Calibration interrupted", t); return; }
+    if (etape < 5) {
+      if (t - tEtape > 4000) { somme += m.hz; nb++; }
+      if (t - tEtape < 6000) return;
+      (etape == 1 ? bas : haut) = somme / nb; m.arrete(t); etape++;
+      if (etape < 4) return;
+      if (haut < bas) { float x = bas; bas = haut; haut = x; }                                // stops done in the other order
+      if (haut < bas * 1.55f || haut > bas * 1.95f) termine("Speed knob: turn it to both stops", t);
+      return;
+    }
+    if (m.force < 0) { if (t - tEtape > 3000) { m.force = .5f; tEtape = tCran = t; sens = 1; } return; }
+    if (!m.prend) return;
+    if (m.hz > haut * 1.05f || m.hz < bas * .95f) { termine("Speed left its range: check wiring", t); return; }
+    if (t - tEtape < 3000 || t - tCran < 250) return;
+    tCran = t;
+    bool bout = sens > 0 ? m.force >= 1 : m.force <= 0; float marge = bout ? .04f : .015f;
+    bool h = m.hz > haut * (1 - marge), l = m.hz < bas * (1 + marge);
+    if (sens > 0 ? h || l : hautVu ? l : h) {
+      if (sens > 0) { hautVu = h; d1 = m.force; sens = -1; return; }
+      r.dVite = hautVu ? d1 : m.force; r.dLent = hautVu ? m.force : d1; r.hzVite = haut; r.impTour = (bas * 60 / Moulin::TR_MIN + haut * 60 / Moulin::TR_MAX) / 2;
+      aEnregistrer = true; termine("Speed calibrated", t); return;
+    }
+    if (bout) { termine("Speed does not follow: check wiring", t); return; }
+    bool pres = (sens > 0 || !hautVu ? m.hz > haut * .92f : false) || (sens > 0 || hautVu ? m.hz < bas * 1.08f : false);
+    m.force = fminf(1, fmaxf(0, m.force + sens * (pres ? .0015f : .006f)));                     // slower close to a limit: the motor lags behind the voltage
   }
+  void termine(const char *s, uint32_t t) { m.arrete(t); finVitesse(s, t); }
   void finVitesse(const char *s, uint32_t t) { dit(s, t); m.force = -1; m.trim = 0; charge(); vue = Vue::MENU; }
 
+  float bas = 0, haut = 0, d1 = 0, auRepos = 0; int sens = 1; bool hautVu = false; uint32_t tRepos = 0, tCran = 0;
   uint32_t tActif = 0, tEtape = 0, tEnvoi = 0, tSuit = 0, tMesure = 0, tCoule = 0, tSous = 0, mesuresVues = 0;
   float gCoule = 0, gCoupe = 0, qCoupe = 0, gptCoupe = 0, w1 = 0, w2 = 0;
-  float poidsVu = 0, hzPlein = 0, somme = 0, lu[2] = {}; int nb = 0, coupures = 0;
+  float poidsVu = 0, hzPlein = 0, somme = 0; int nb = 0, coupures = 0;
   bool avale = false, aTourne = false, complete = false, surPoids = false, coupe = false, ecart = false;
 };

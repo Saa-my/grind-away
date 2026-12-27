@@ -27,7 +27,8 @@ struct Balance {
   }
   bool presente(uint32_t t) const { return vu && t - tVu < MUETTE_MS; }
   float poids() const { return (moyenne - zero) * pas; }
-  void tare() { zero = moyenne; zeroFait = true; }
+  void tare() { tare(moyenne); }
+  void tare(float z) { zero = z; zeroFait = true; }
   bool etalonne(float masse) {                // after an empty tare, with a known mass on the scale
     float d = moyenne - zero;
     if (!stable || sature || d < masse * 100) return false;   // fewer than 100 counts per gram: load cell wired wrong or upside down
