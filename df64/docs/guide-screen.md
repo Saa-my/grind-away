@@ -22,7 +22,7 @@ A round screen sits on the coffee chute, in a smooth shell. Its outer ring turns
 
 <img src="img/steps/screen-parts.png" width="860" alt="Every part and screw of this guide. The list below names them.">
 
-Parts: **1** shell, **2** clamp pad, **A** M5Stack Dial, **B** 12 V plug, green, **C** grove plug.
+Parts: **1** shell, **2** clamp pad, **A** M5Stack Dial, **B** 12 V plug, green, **C** Grove plug.
 
 | Quantity | Screw or small part | Remark |
 |---:|---|---|
