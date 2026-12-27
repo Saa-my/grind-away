@@ -1,10 +1,10 @@
 2-lid
 =====
 
-Lid with a filler neck. It keeps fingers away from the burrs.
+Flat lid with a fixed grid. The grid keeps fingers away from the burrs.
 Order it when the collar gauge fits, and when you have measured how deep the first turning
 part is.
-Estimated from the volume: $5.50 without shipping or taxes. Nobody asked for a price.
+Estimated from the volume: $4.40 without shipping or taxes. Nobody asked for a price.
 
 
 ORDER ON JLC3DP
@@ -13,7 +13,7 @@ ORDER ON JLC3DP
 Site: https://jlc3dp.com/3d-printing-quote
 Send lid.stl and open "Edit Specifications".
 
-Size to check     : about 14.5 x 10.5 x 4.4 cm
+Size to check     : about 14.5 x 10.5 x 1.4 cm
 3D Technology     : SLA(Resin)
 Material          : 9600 Resin
 Color             : White
@@ -30,15 +30,18 @@ Please keep all holes open. Visible part: please avoid marks on the top face.
 CHECKED ON THE 3D MODEL
 -----------------------
 
-- Volume: 70.5 cm³. One closed solid.
-- Opening: 38 mm. From this opening to the top edge of the grinder: 123 mm in a straight
-  line.
+- Volume: 56.2 cm³. One closed solid.
+- Grid: 20 square holes of 11.6 mm. From the grid to the top edge of the grinder: 85 mm in a
+  straight line.
+- Nobody tried how fast beans fall through this grid.
 
 
 WHEN IT ARRIVES
 ---------------
 
-- Always fix it with its 4 screws.
+- Pour some of your beans through the grid. They must fall when you shake the lid a little.
+  If they do not, do not use this lid. Never cut the grid.
+- Always fix the lid with its 4 screws.
 - The resin bends at about 59 °C and dislikes sunlight. Keep it out of the dishwasher. It
   breaks more easily than nylon, so tighten the screws gently.
 - No food safety certificate was found for this material. Ask for a written one before

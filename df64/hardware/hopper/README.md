@@ -32,8 +32,8 @@ No food safety certificate was found for these resins. Ask the supplier for a wr
 |---|---|---|---:|---|
 | [0-collar-gauge](0-collar-gauge/) | Slice of the neck that checks the collar of the grinder | 9600 resin, white | $2.10 | **yes, first** |
 | [1-tank](1-tank/) | Clear tank for the beans | 8001 resin, transparent | $12.10 | after the gauge **and the depth of the burrs** (check A6) |
-| [2-lid](2-lid/) | Lid with a filler neck | 9600 resin, white | $5.50 | after the gauge **and the depth of the burrs** (check A6) |
-| [3-cap](3-cap/) | Cap of the filler neck | 9600 resin, white | $0.70 | after the gauge **and the depth of the burrs** (check A6) |
+| [2-lid](2-lid/) | Flat lid with a fixed grid | 9600 resin, white | $4.40 | after the gauge **and the depth of the burrs** (check A6) |
+| [3-cap](3-cap/) | Flat cap | 9600 resin, white | $1.20 | after the gauge **and the depth of the burrs** (check A6) |
 | [4-neck](4-neck/) | Neck that clamps on the collar and carries the tank and the gate | 9600 resin, white | $12.50 | after the gauge **and the depth of the burrs** (check A6) |
 | [5-gate](5-gate/) | Gate that holds the beans back | 9600 resin, white | $0.40 | after the gauge **and the depth of the burrs** (check A6) |
 <!-- end -->

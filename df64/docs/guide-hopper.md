@@ -8,7 +8,7 @@ The clear hopper holds about 160 to 215 g of beans. It follows the tilt of the g
 > [!CAUTION]
 > **At your own risk.** If you open or change your grinder and it breaks, it is on you. The authors are not responsible for damage, injury or a lost warranty. Mains voltage can kill, and the burrs can start when you do not expect it. Nobody has built or tested this mod yet. Read the whole project and every warning before you touch anything.
 >
-> The burrs are open when the hopper or its lid is off. Always pull the plug out before you remove the hopper or its lid, or put a hand near the burrs. The lid is held by 4 screws because it keeps fingers away from the burrs. Never use the grinder without it.
+> The burrs are open when the hopper or its lid is off. Always pull the plug out before you remove the hopper or its lid, or put a hand near the burrs. The lid is held by 4 screws because it keeps fingers away from the burrs. Never use the grinder without it. Never cut the grid.
 
 [Print this guide (PDF)](pdf/guide-hopper.pdf) · [Files to print and order](../hardware/hopper/README.md) · [Back to the start](../README.md)
 
@@ -23,7 +23,7 @@ The clear hopper holds about 160 to 215 g of beans. It follows the tilt of the g
 
 <img src="img/steps/hopper-parts.png" width="860" alt="Every part and screw of this guide. The list below names them.">
 
-Parts: **1** clear tank, **2** lid with filler neck, **3** cap, **4** neck, **5** gate.
+Parts: **1** clear tank, **2** flat lid with grid, **3** flat cap, **4** neck, **5** gate.
 
 | Quantity | Screw or small part | Remark |
 |---:|---|---|
@@ -143,9 +143,9 @@ Tools: hex keys for M3 and M4, epoxy glue, 4.2 mm drill bit, turned by hand, fin
 
 1. Put lid 2 on the tank.
 2. Tighten the 4 screws gently, one corner and then the opposite one.
-3. Push cap 3 on the filler neck.
+3. Lay cap 3 on the grid.
 
-**You should see:** the lid does not move when you pull it.
+**You should see:** the lid does not move when you pull it. The cap is level with the lid.
 
 ## Step 10. Fill and try
 
@@ -154,13 +154,14 @@ Tools: hex keys for M3 and M4, epoxy glue, 4.2 mm drill bit, turned by hand, fin
 > [!WARNING]
 > If the grinder strains or stops, press the original button and pull the plug out.
 
-1. Pour the beans in through the filler neck and put cap 3 back.
-2. Open the gate a little. The beans must go down.
-3. Close the gate again before the first start.
+1. Lift cap 3 with a finger in the round hollow.
+2. Pour the beans on the grid and spread them with your hand until they fall. Put cap 3 back.
+3. Open the gate a little. The beans must go down.
+4. Close the gate again before the first start.
 
 **You should see:** the beans slide down on every side of the tank.
 
-<sub>Nobody knows yet if the motor starts well with beans already in the burrs. See [the checks](checks.md).</sub>
+<sub>Nobody tried how fast beans fall through the grid, or if the motor starts well with beans already in the burrs. See [the checks](checks.md).</sub>
 
 ## After the last step
 

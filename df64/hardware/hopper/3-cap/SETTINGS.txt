@@ -1,10 +1,10 @@
 3-cap
 =====
 
-Cap of the filler neck.
+Flat cap. It lies on the grid, level with the lid.
 Order it when the collar gauge fits, and when you have measured how deep the first turning
 part is.
-Estimated from the volume: $0.70 without shipping or taxes. Nobody asked for a price.
+Estimated from the volume: $1.20 without shipping or taxes. Nobody asked for a price.
 
 
 ORDER ON JLC3DP
@@ -13,7 +13,7 @@ ORDER ON JLC3DP
 Site: https://jlc3dp.com/3d-printing-quote
 Send cap.stl and open "Edit Specifications".
 
-Size to check     : about 4.8 x 4.8 x 1.3 cm
+Size to check     : about 7.8 x 6.4 x 0.3 cm
 3D Technology     : SLA(Resin)
 Material          : 9600 Resin
 Color             : White
@@ -30,12 +30,12 @@ Visible part: please avoid marks on the top face.
 CHECKED ON THE 3D MODEL
 -----------------------
 
-- Volume: 8.9 cm³. One closed solid.
+- Volume: 15.7 cm³. One closed solid.
 
 
 WHEN IT ARRIVES
 ---------------
 
-- It must go in by hand. Sand it if it rubs.
+- It must drop into the lid by hand. Sand its edge if it rubs.
 - No food safety certificate was found for this material. Ask for a written one before
   coffee touches it.

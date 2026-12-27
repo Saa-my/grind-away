@@ -79,9 +79,9 @@ This table says which part does what. It is not a wiring plan.
 | Heat protection of the motor | Nothing. It may reset by itself | If a hot motor stops, pull the plug out and wait 30 minutes |
 | Stop after 45 seconds | Some manuals speak of it. We found no part that can do it in the Gen 2, so we do not count on it. The screen stops after 55 seconds and the plug after 60 | Do [part D of the checks](checks.md#part-d-the-grinder-straight-on-the-wall-empty) |
 | Earth | Nothing | Never use an adapter without earth |
-| Access to the burrs | The hopper takes the place of the bellows. Its lid is held by 4 screws, with a 38 mm opening 123 mm above the top edge of the grinder | Never use the grinder without the lid. Always unplug before you remove the hopper |
+| Access to the burrs | The hopper takes the place of the bellows. Its lid is held by 4 screws, and a fixed grid with square holes of 11.6 mm sits 85 mm above the top edge of the grinder | Never use the grinder without the lid. Never cut the grid. Always unplug before you remove the hopper |
 
-ISO 13857 asks for at least 120 mm behind a round opening of 20 to 40 mm, for people of 14 years and older. We read this number in copies of the standard and not in the standard itself. **This distance is not made for small children. Keep them away.**
+ISO 13857 asks for at least 80 mm behind a square opening of 10 to 12 mm, for people of 14 years and older. We read this number in copies of the standard and not in the standard itself. **This distance is not made for small children. Keep them away.**
 
 ## How it stops at the right weight
 
