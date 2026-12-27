@@ -1,0 +1,39 @@
+4-clip-left
+===========
+
+Clip that holds the left ear down.
+Order it when the three dock gauges fit, and when you have measured the load cell you
+received.
+Estimated from the volume: $0.40 without shipping or taxes. Nobody asked for a price.
+
+
+ORDER ON JLC3DP
+---------------
+
+Site: https://jlc3dp.com/3d-printing-quote
+Send clip-left.stl and open "Edit Specifications".
+
+Size to check     : about 1.6 x 2.4 x 0.6 cm
+3D Technology     : SLS(Nylon)
+Material          : 3201PA-F Nylon
+Color             : Grayish Black
+Surface Finish    : No (grey black is the colour of the material)
+Thread            : No
+Package Box       : With JLC3DP Logo, or Blank Box
+Qty               : 1
+Product Desc      : Connectors、Brackets、fasteners Category then Plastic Bracket -HS Code 392690
+
+Remark to paste, on one line:
+Please keep all holes open and remove all powder from inside.
+
+
+CHECKED ON THE 3D MODEL
+-----------------------
+
+- Volume: 1.7 cm³. One closed solid.
+
+
+WHEN IT ARRIVES
+---------------
+
+- It must fall down the rod by its own weight. Sand the hole if it rubs.

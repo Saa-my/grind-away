@@ -1,0 +1,39 @@
+0-base-gauge
+============
+
+Gauge that checks the outline of the base.
+Order it first, together with the other gauges.
+Estimated from the volume: $1.30 without shipping or taxes. Nobody asked for a price.
+
+
+ORDER ON JLC3DP
+---------------
+
+Site: https://jlc3dp.com/3d-printing-quote
+Send base-gauge.stl and open "Edit Specifications".
+
+Size to check     : about 15.7 x 11.1 x 0.2 cm
+3D Technology     : SLA(Resin)
+Material          : 9600 Resin
+Color             : White
+Surface Finish    : Yes, then Sanding and General Sanding
+Thread            : No
+Package Box       : With JLC3DP Logo, or Blank Box
+Qty               : 1
+Product Desc      : Enclosure、Block、Plate、Cylinder、Category then Plastic Base -HS Code 392690
+
+Remark to paste, on one line:
+No special requirement.
+
+
+CHECKED ON THE 3D MODEL
+-----------------------
+
+- Volume: 16.2 cm³. One closed solid.
+
+
+WHEN IT ARRIVES
+---------------
+
+- Remove the wooden platform and lay the gauge on the base.
+- It must touch the column at the back and follow the edge of the base.

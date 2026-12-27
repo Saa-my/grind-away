@@ -1,0 +1,38 @@
+7-knob
+======
+
+Knob for the M5×70 hex head screw.
+Order it when the ring gauge fits.
+Estimated from the volume: $0.30 without shipping or taxes. Nobody asked for a price.
+
+
+ORDER ON JLC3DP
+---------------
+
+Site: https://jlc3dp.com/3d-printing-quote
+Send knob.stl and open "Edit Specifications".
+
+Size to check     : about 1.8 x 1.8 x 1.4 cm
+3D Technology     : SLA(Resin)
+Material          : 9600 Resin
+Color             : White
+Surface Finish    : Yes, then Sanding and General Sanding
+Thread            : No
+Package Box       : With JLC3DP Logo, or Blank Box
+Qty               : 1
+Product Desc      : Connectors、Brackets、fasteners Category then Plastic Bracket -HS Code 392690
+
+Remark to paste, on one line:
+Please keep all holes open.
+
+
+CHECKED ON THE 3D MODEL
+-----------------------
+
+- Volume: 3.1 cm³. One closed solid.
+
+
+WHEN IT ARRIVES
+---------------
+
+- Push the hex head into its recess. Add a drop of glue if it turns.

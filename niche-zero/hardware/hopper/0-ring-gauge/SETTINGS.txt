@@ -1,0 +1,40 @@
+0-ring-gauge
+============
+
+Gauge that checks the top edge of the grinder and the place of the lid switch.
+Order it first, together with the other gauges.
+Estimated from the volume: $0.40 without shipping or taxes. Nobody asked for a price.
+
+
+ORDER ON JLC3DP
+---------------
+
+Site: https://jlc3dp.com/3d-printing-quote
+Send ring-gauge.stl and open "Edit Specifications".
+
+Size to check     : about 14.5 x 12.8 x 0.6 cm
+3D Technology     : SLA(Resin)
+Material          : 9600 Resin
+Color             : White
+Surface Finish    : Yes, then Sanding and General Sanding
+Thread            : No
+Package Box       : With JLC3DP Logo, or Blank Box
+Qty               : 1
+Product Desc      : Enclosure、Block、Plate、Cylinder、Category then Plastic Base -HS Code 392690
+
+Remark to paste, on one line:
+No special requirement.
+
+
+CHECKED ON THE 3D MODEL
+-----------------------
+
+- Volume: 4.8 cm³. One closed solid.
+
+
+WHEN IT ARRIVES
+---------------
+
+- Pull the plug out. Remove the original lid and lay the gauge on the top edge.
+- It must lie flat. The tab must cover the small pin of the lid switch.
+- Mark the place of the hinge screws on it.

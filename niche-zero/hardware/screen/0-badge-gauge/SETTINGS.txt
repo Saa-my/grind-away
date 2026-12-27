@@ -1,0 +1,40 @@
+0-badge-gauge
+=============
+
+Gauge that checks the size of the logo.
+Order it first, together with the other gauges.
+Estimated from the volume: $0.30 without shipping or taxes. Nobody asked for a price.
+
+
+ORDER ON JLC3DP
+---------------
+
+Site: https://jlc3dp.com/3d-printing-quote
+Send badge-gauge.stl and open "Edit Specifications".
+
+Size to check     : about 4.4 x 4.4 x 0.2 cm
+3D Technology     : SLA(Resin)
+Material          : 9600 Resin
+Color             : White
+Surface Finish    : Yes, then Sanding and General Sanding
+Thread            : No
+Package Box       : With JLC3DP Logo, or Blank Box
+Qty               : 1
+Product Desc      : Enclosure、Block、Plate、Cylinder、Category then Plastic Base -HS Code 392690
+
+Remark to paste, on one line:
+No special requirement.
+
+
+CHECKED ON THE 3D MODEL
+-----------------------
+
+- Volume: 3.2 cm³. One closed solid.
+
+
+WHEN IT ARRIVES
+---------------
+
+- Hold it on the logo. It must cover it with the same edge all around.
+- If it does not, write down the real diameter. Do not order parts 1 and 2 before the
+  drawing is corrected.
