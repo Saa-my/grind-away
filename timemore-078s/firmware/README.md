@@ -12,7 +12,7 @@ Two programs share this folder. Both use PlatformIO and the Arduino framework.
 | [screen](screen/) | Waveshare ESP32-S3-AMOLED-1.91 | `pio run -t upload -d firmware/screen` |
 | [doser](doser/) | Seeed XIAO ESP32C6 | `pio run -t upload -d firmware/doser` |
 
-Run these commands from the root of the project. [First start](../docs/first-start.md) explains the steps around them.
+Run these commands from the `timemore-078s` folder. [First start](../docs/first-start.md) explains the steps around them.
 
 ## Where to find things
 
