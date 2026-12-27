@@ -48,6 +48,7 @@ The original speed knob does nothing while the screen drives. Leave it in the mi
 | Dose | 5 to 60 g, by 0.5 g |
 | Weighing on | `Tray` or `Fork`. Each has its own calibration |
 | Calibrate scale | see [first start](first-start.md#3-calibrate-the-scale) |
+| Scale type | `wired` is the scale of the dock. `Bluetooth` is a [scale from a shop](../../docs/bluetooth-scales.md) |
 | Calibrate speed | see [first start](first-start.md#6-calibrate-the-speed) |
 | Pair the doser | see [first start](first-start.md#9-pair-the-doser-if-you-have-one) |
 | Doser speed | 5 to 25 rpm |
@@ -65,7 +66,9 @@ The original speed knob does nothing while the screen drives. Leave it in the mi
 | `Speed knob: turn it to both stops` | See [the speed calibration](first-start.md#6-calibrate-the-speed) |
 | `Speed left its range: check wiring` | See [the speed calibration](first-start.md#6-calibrate-the-speed) |
 | `Speed does not follow: check wiring` | See [the speed calibration](first-start.md#6-calibrate-the-speed) |
-| `No scale` | Check cable 7 |
+| `No scale` | Check cable 7. With a Bluetooth scale, switch it on and bring it closer |
+| `Weight lost: stopped` | The [Bluetooth scale](../../docs/bluetooth-scales.md) lost its link, its cup or its zero. Start a new dose |
+| `Doser: wired scale only` | The doser does not work with a Bluetooth scale. Choose `Wired scale` first |
 | `Scale not calibrated` | Calibrate it from the menu |
 | `Too heavy` | Remove the load. The tray takes 500 g at most |
 | `Weight disturbed: stop by hand` | The cup moved. Watch the dose and stop it yourself |

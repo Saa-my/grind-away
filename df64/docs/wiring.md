@@ -12,6 +12,8 @@ There are three cables with bare wires, and they carry 12 V or less. No wire of 
 > [!CAUTION]
 > Never open the smart plug or the grinder for this mod. Solder only with everything unplugged.
 
+With a [Bluetooth scale](../../docs/bluetooth-scales.md) you do not need cables 1 and 2.
+
 <!-- cables -->
 ## Cable 1. Scale board to screen
 

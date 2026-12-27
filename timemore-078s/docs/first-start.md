@@ -57,6 +57,8 @@ Close the nose first, with [steps 4 to 12 of the screen guide](guide-screen.md#s
 
 ## 3. Calibrate the scale
 
+With a Bluetooth scale, do not calibrate. [Connect it](../../docs/bluetooth-scales.md#connect-the-scale) instead, and go on with step 4.
+
 Build the [dock](guide-dock.md) first. The grinder stays unplugged and the link board stays on the table.
 
 1. Disconnect the 5 V supply from the link board. Check the 4 wires of [cable 7](wiring.md#cable-7-scale-module-to-screen).

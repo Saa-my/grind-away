@@ -37,7 +37,7 @@ A screen, a scale and a clear hopper for electric coffee grinders,<br>with the 3
 > [!IMPORTANT]
 > **Nobody has built these projects yet.** They are designed and checked on a computer, and the pictures are 3D renders. Nobody has measured a real Niche Zero or DF64 for them.
 >
-> **The circuit boards are not included.** The files of the link board (Timemore 078S) and of the scale board (Niche Zero and DF64) are not in this repository. You cannot finish a project from this repository alone.
+> **The circuit boards are not included.** The files of the link board (Timemore 078S) and of the scale board (Niche Zero and DF64) are not in this repository. The Timemore 078S cannot be finished without its link board. The Niche Zero and the DF64 can do without the scale board if you use a [Bluetooth scale](docs/bluetooth-scales.md).
 
 Click a picture to open its project. Others will follow, each in its own folder.
 
@@ -46,7 +46,7 @@ Click a picture to open its project. Others will follow, each in its own folder.
 | Part | What it does |
 |---|---|
 | **Screen and knob** | Shows the weight and the dose, and the speed if the grinder can change it. One knob controls everything |
-| **Scale** | Weighs the cup or the portafilter while you grind |
+| **Scale** | Weighs the cup or the portafilter while you grind. You can also use a [Bluetooth scale](docs/bluetooth-scales.md) from a shop, such as a Bookoo or an Acaia |
 | **Link board or smart plug** | Lets the screen drive the motor, keeps the original controls working, and keeps the mains away from the screen |
 | **Hopper** | Holds about 150 to 230 g of beans in a clear tank, depending on the grinder |
 
@@ -59,6 +59,7 @@ Click a picture to open its project. Others will follow, each in its own folder.
 | **Motor control** | link board inside the grinder | smart plug | smart plug |
 | **Do you open the grinder?** | yes, for the link board | no | no |
 | **Speed setting on the screen** | yes | no | no |
+| **Bluetooth scale instead of the dock** | yes, but not with the motor hopper | yes | yes |
 | **Portafilter holder** | fork with a plate for 49, 54 or 58 mm | two arms with spring clips | two arms with spring clips |
 | **Hopper** | clear, with a hand gate. A second version with a motor is not final yet | clear, with a hand gate | clear, with a hand gate |
 
@@ -82,6 +83,7 @@ grind-away/
 │   ├── hardware/        3D parts with their order sheets
 │   ├── firmware/        program of the screen, with its tests
 │   └── tools/           programs that draw the diagrams and the guides
+├── docs/                the page about Bluetooth scales
 ├── tools/               link checker
 └── LICENSE.md
 ```

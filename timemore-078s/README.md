@@ -28,7 +28,7 @@ This project adds a screen, a scale and a new hopper to a Timemore 078S coffee g
   </tr>
   <tr>
     <td width="300"><img src="docs/img/side.jpg" width="280" alt="Render of the scale dock"></td>
-    <td><b>Scale dock</b><br>Weighs a cup, a shaker or a 49, 54 or 58 mm portafilter while you grind.<br><br>About €35, plus the steel tray.<br><a href="docs/guide-dock.md">Build the dock</a></td>
+    <td><b>Scale dock</b><br>Weighs a cup, a shaker or a 49, 54 or 58 mm portafilter while you grind.<br><br>About €35, plus the steel tray.<br><a href="docs/guide-dock.md">Build the dock</a>, or use a <a href="../docs/bluetooth-scales.md">Bluetooth scale</a> from a shop</td>
   </tr>
   <tr>
     <td width="300"></td>
@@ -76,7 +76,7 @@ The original speed knob also sets the limits. You turn it once to each of its tw
 3. **Make the screen work on a table.** Do steps 1 to 3 of the [screen guide](docs/guide-screen.md) and [load the program](docs/first-start.md#1-load-the-program-into-the-screen).
 4. **Finish the screen**, with steps 4 to 12 of its guide.
 5. **Power the screen through the [link board](docs/how-it-works.md#the-link-board)**, on the table. The files of the link board are not in this repository.
-6. **Add the scale.** Build the [dock](docs/guide-dock.md) and [calibrate it](docs/first-start.md#3-calibrate-the-scale), with the grinder unplugged.
+6. **Add the scale.** Build the [dock](docs/guide-dock.md) and [calibrate it](docs/first-start.md#3-calibrate-the-scale), with the grinder unplugged. You can use a [Bluetooth scale](../docs/bluetooth-scales.md) in place of the dock.
 7. **Do the [seven checks](docs/checks.md).** Follow the stop rule on that page.
 8. **[Wire the grinder](docs/wiring.md#cables-1-to-4-inside-the-grinder)**, with the plug out.
 9. **[Start it](docs/first-start.md#5-start-the-motor-for-the-first-time)** with an empty hopper, and calibrate the speed.

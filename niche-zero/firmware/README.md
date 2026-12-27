@@ -15,6 +15,8 @@ One program runs in the M5Stack Dial. It uses PlatformIO and the Arduino framewo
 | `screen/include/plug.h` | start, stop and faults of the grinder, seen through the plug |
 | `screen/include/prediction.h` | the forecast that stops the motor early |
 | `screen/include/scale.h` | from raw numbers to grams |
+| `screen/include/ble_scales.h` | the names and the message formats of the [Bluetooth scales](../../docs/bluetooth-scales.md) |
+| `screen/include/bluetooth.h` | the search and the link to a Bluetooth scale |
 | `screen/include/views.h`, `display.h` | what the screen shows |
 
 ## Test without hardware

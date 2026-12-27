@@ -37,6 +37,7 @@ The screen dims after 45 seconds and turns off after 5 minutes. The first press 
 | `Stop` | `at the dose` stops by itself. `by hand` waits for your press, 55 seconds at most |
 | `Weigh` | `cup` or `portafilter`. Each one has its own calibration |
 | `Scale` | starts the [calibration](first-start.md#4-calibrate-the-scale) |
+| `Scale type` | `wired` is the scale of the dock. `Bluetooth` is a [scale from a shop](../../docs/bluetooth-scales.md) |
 | `Back` | closes the menu |
 
 ## Change the grind setting
@@ -57,7 +58,7 @@ If you change the setting several times a day, do not build this hopper. Use the
 |---|---|
 | `Ready` | Press to start |
 | `No plug` | Check that the smart plug has power. Bring it closer |
-| `No scale` | Check the Grove cable |
+| `No scale` | Check the Grove cable. With a Bluetooth scale, switch it on and bring it closer |
 | `Scale: calibrate` | Do the [calibration](first-start.md#4-calibrate-the-scale) |
 | `Too heavy` | Take the load off at once |
 | `No power: toggle on?` | Set the toggle to on, and check that the hopper is locked |
@@ -69,6 +70,7 @@ If you change the setting several times a day, do not build this hopper. Use the
 | `No more beans` | Add beans |
 | `55 s: stopped` | The dose took too long. Use a smaller dose or a coarser setting |
 | `No scale: press to stop`, `Weight lost: press to stop` | Press the knob. Then check the cables |
+| `Weight lost: stopped` | The [Bluetooth scale](../../docs/bluetooth-scales.md) lost its link, its cup or its zero. Start a new dose |
 
 <img src="img/screen-still-on.png" width="240" alt="The screen when the plug did not cut the power">
 

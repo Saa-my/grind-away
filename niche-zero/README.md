@@ -12,7 +12,7 @@ You choose a dose, press the knob, and the grinder stops by itself. A round scre
 [How it works](docs/how-it-works.md) · [Where every wire goes](docs/wiring.md) · [Parts and prices](docs/parts.md) · [Sizes of the grinder](docs/sizes.md)
 
 > [!IMPORTANT]
-> **Nobody has built this yet.** We checked the parts in 3D and tested the program on a computer. Nothing was printed, soldered or tried on a real grinder. The files of the scale board are not in this repository, so you cannot finish the scale from this repository alone. **Nobody measured a real Niche Zero either.** The sizes come from a patent and from photos. All the pictures of the machine are 3D renders. If you build it, you are the first.
+> **Nobody has built this yet.** We checked the parts in 3D and tested the program on a computer. Nothing was printed, soldered or tried on a real grinder. The files of the scale board are not in this repository, so you cannot finish the scale dock from this repository alone. A [Bluetooth scale](../docs/bluetooth-scales.md) does not need this board. **Nobody measured a real Niche Zero either.** The sizes come from a patent and from photos. All the pictures of the machine are 3D renders. If you build it, you are the first.
 
 > [!CAUTION]
 > **The new hopper keeps the lid switch pressed.** The motor can then run with the hopper off. Always pull the plug out before you remove the hopper or put a hand near the burrs.
@@ -34,6 +34,10 @@ This project is for 220 to 240 V grinders only.
   </tr>
 </table>
 
+## Use a Bluetooth scale instead of the dock
+
+The screen can also read a scale from a shop, such as a Bookoo or an Acaia. You then build only the screen and set up the plug, and you grind into a cup. Nobody has tried it with a real scale. [Weigh with a Bluetooth scale](../docs/bluetooth-scales.md) lists the scales and says what to measure first.
+
 ## How the parts are connected
 
 <img src="docs/img/overview.png" width="860" alt="The mains side and the 5 V side, joined only by Wi-Fi">
@@ -51,6 +55,8 @@ There is no link board inside this grinder and no speed setting. [How it works](
 5. Mount the [dock](docs/guide-dock.md#step-7-remove-the-wooden-platform), steps 7 to 12.
 6. Do parts D and E of the [checks](docs/checks.md) with the original lid, and then [calibrate the scale](docs/first-start.md#4-calibrate-the-scale).
 7. Add the [hopper](docs/guide-hopper.md) last. Everything else works with the original lid too.
+
+With a Bluetooth scale, leave out the dock, part B of the checks and the calibration. Do [this](../docs/bluetooth-scales.md#connect-the-scale) in their place.
 
 ## Never do this
 

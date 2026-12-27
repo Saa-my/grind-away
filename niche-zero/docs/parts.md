@@ -14,7 +14,7 @@ Prices are without shipping or taxes. **They are estimates.** Nobody has asked f
 | Scale dock | load cell, scale board, rods, screws, printed parts | 45 € without the board |
 | Hopper | printed parts, inserts, screws | 40 € |
 
-The files of the scale board are not in this repository, so you cannot finish the dock from this repository alone. The table leaves out its price.
+The files of the scale board are not in this repository, so you cannot finish the dock from this repository alone. The table leaves out its price. With a [Bluetooth scale](../../docs/bluetooth-scales.md) you need neither the dock nor the board.
 
 ## Step 1: print the gauges
 

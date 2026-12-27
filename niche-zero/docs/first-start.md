@@ -69,6 +69,8 @@ Go on in this order:
 
 ## 4. Calibrate the scale
 
+With a Bluetooth scale, do not calibrate. [Connect it](../../docs/bluetooth-scales.md#connect-the-scale) instead.
+
 You need an object of known mass. 100 g is best. You can weigh a small object on a kitchen scale.
 
 1. Hold the knob for 2 seconds. The menu opens.

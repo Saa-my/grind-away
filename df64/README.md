@@ -12,7 +12,7 @@ You choose a dose, press the knob, and the grinder stops by itself. A round scre
 [How it works](docs/how-it-works.md) · [Where every wire goes](docs/wiring.md) · [Parts and prices](docs/parts.md) · [Sizes of the grinder](docs/sizes.md)
 
 > [!IMPORTANT]
-> **Nobody has built this yet.** We checked the parts in 3D and tested the program on a computer. Nothing was printed, soldered or tried on a real grinder. The files of the scale board are not in this repository, so you cannot finish the scale from this repository alone. **Nobody measured a real DF64 either.** The sizes come from photos and from the few sizes that the maker gives. All the pictures of the machine are 3D renders. They show a black lid, cap and gate. The order files ask for white ones, because black resin costs about twice as much. If you build it, you are the first.
+> **Nobody has built this yet.** We checked the parts in 3D and tested the program on a computer. Nothing was printed, soldered or tried on a real grinder. The files of the scale board are not in this repository, so you cannot finish the scale dock from this repository alone. A [Bluetooth scale](../docs/bluetooth-scales.md) does not need this board. **Nobody measured a real DF64 either.** The sizes come from photos and from the few sizes that the maker gives. All the pictures of the machine are 3D renders. They show a black lid, cap and gate. The order files ask for white ones, because black resin costs about twice as much. If you build it, you are the first.
 
 > [!WARNING]
 > **The burrs are open when the hopper or its lid is off, and the motor can start by Wi-Fi.** Always pull the plug out before you remove the hopper or put a hand near the burrs.
@@ -43,6 +43,10 @@ The original button must stay in when you press it. [Check A2](docs/checks.md#pa
   </tr>
 </table>
 
+## Use a Bluetooth scale instead of the dock
+
+The screen can also read a scale from a shop, such as a Bookoo or an Acaia. You then build only the screen and set up the plug, and you grind into a cup. Nobody has tried it with a real scale. [Weigh with a Bluetooth scale](../docs/bluetooth-scales.md) lists the scales and says what to measure first.
+
 ## How the parts are connected
 
 <img src="docs/img/overview.png" width="860" alt="The mains side and the low-voltage side, joined only by Wi-Fi">
@@ -60,6 +64,8 @@ There is no link board inside this grinder and no speed setting. [How it works](
 5. Mount the [screen](docs/guide-screen.md#step-7-clamp-the-shell-on-the-chute), steps 7 and 8, and then the [dock](docs/guide-dock.md#step-7-remove-the-original-fork-and-cup), steps 7 to 12.
 6. Do parts D, E and F of the [checks](docs/checks.md) with the original bellows, and then [calibrate the scale](docs/first-start.md#4-calibrate-the-scale).
 7. Add the [hopper](docs/guide-hopper.md) last. Everything else works with the original bellows too.
+
+With a Bluetooth scale, leave out the dock, part B of the checks and the calibration. Do [this](../docs/bluetooth-scales.md#connect-the-scale) in their place.
 
 ## Never do this
 

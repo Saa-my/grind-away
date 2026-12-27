@@ -72,6 +72,10 @@ The HX711 module turns this voltage into a number. During calibration you put a 
 
 The bar costs little and drifts with temperature, by about 0.06 g per degree according to its data. For this reason the screen sets the weight to zero before each dose.
 
+### A Bluetooth scale in place of the bar
+
+The screen can also read a [Bluetooth scale](../../docs/bluetooth-scales.md) from a shop. It then needs no bar, no HX711 module and no calibration. The doser hopper does not work with it. If the weight is lost during a dose, the screen stops the motor.
+
 ## The dose, stop before the end
 
 When the motor stops, some coffee is still on its way. The screen therefore stops the motor early.

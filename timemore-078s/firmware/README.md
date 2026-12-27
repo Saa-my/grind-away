@@ -23,6 +23,8 @@ Run these commands from the `timemore-078s` folder. [First start](../docs/first-
 | `screen/include/prediction.h` | the forecast that stops the motor early |
 | `screen/include/scale.h` | from raw numbers to grams |
 | `screen/include/grinder.h` | start, stop, speed and motor faults |
+| `screen/include/ble_scales.h` | the names and the message formats of the [Bluetooth scales](../../docs/bluetooth-scales.md) |
+| `screen/include/bluetooth.h` | the search and the link to a Bluetooth scale |
 | `screen/include/views.h` | what each screen shows |
 | `screen/include/display.h` | drawing |
 | `doser/include/doser.h` | motor control, jams, battery |

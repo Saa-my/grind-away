@@ -16,6 +16,8 @@ The grinder plugs into a smart plug. The screen weighs the coffee and tells the 
 | Scale board | Reads the load cell | weight, 80 times a second | 5 V |
 | Grinder | Grinds, as before | nothing | mains power from the plug |
 
+A [Bluetooth scale](../../docs/bluetooth-scales.md) can take the place of the load cell and the scale board. It sends its weight by radio, usually 5 to 10 times a second.
+
 ## Why there is no link board inside the grinder
 
 The Timemore 078S has a motor board with low-voltage controls, so its mod uses a link board. The DF64 Gen 2 has none. Videos of the inside show a mains button, a motor with its capacitor and an earth wire. They also show a small black box, probably the supply of the ionizer. See [video one](https://www.youtube.com/watch?v=748Fw_wHJ7M), [video two](https://www.youtube.com/watch?v=v_oNEz2sXsU). [A third video](https://www.youtube.com/watch?v=ZrcPIcrpn2k) shows that the button has two wires and stays pressed in. It carries the current of the motor.
