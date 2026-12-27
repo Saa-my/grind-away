@@ -42,7 +42,7 @@ Two hoppers share the same base, lid and lock knob. You can start with the simpl
 | [10-front-plug-doser](10-front-plug-doser/) | Front plug that holds the auger | PA12-HP nylon, black | $1.60 | **not yet** |
 | [11-cradle-doser](11-cradle-doser/) | Battery support | PA12-HP nylon, black | $1.20 | **not yet** |
 | [12-hatch-doser](12-hatch-doser/) | Hatch that closes the electronics | PA12-HP nylon, black | $2.40 | **not yet** |
-| [13-speed-knob-doser](13-speed-knob-doser/) | Speed knob of the doser | PA12-HP nylon, black | $1.60 | **not yet** |
+| [13-speed-knob-doser](13-speed-knob-doser/) | Doser knob | PA12-HP nylon, black | $1.60 | **not yet** |
 <!-- end -->
 
 The prices were calculated on 26 December 2026 from the rates of JLC3DP. They leave out shipping, taxes and surcharges.

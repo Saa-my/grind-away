@@ -5,6 +5,9 @@ The dock holds a cup or a portafilter under the spout and weighs it while the gr
 
 <img src="img/side.jpg" width="720" alt="3D render of the scale dock on the grinder">
 
+> [!CAUTION]
+> **At your own risk.** If you open or change your grinder and it breaks, it is on you. The authors are not responsible for damage, injury or a lost warranty. Mains voltage can kill, and a motor driven outside its original speed range can burn. Nobody has built or tested this mod yet. Read the whole project and every warning before you touch anything.
+
 [Print this guide (PDF)](pdf/guide-dock.pdf) · [Files to print and order](../hardware/dock/README.md) · [Back to the start](../README.md)
 
 ## Before you start

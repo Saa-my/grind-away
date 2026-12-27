@@ -6,6 +6,8 @@ The doser hopper drops the beans slowly with a motor and an auger. It has its ow
 <img src="img/hopper-close.jpg" width="720" alt="3D render of the doser hopper on the grinder">
 
 > [!CAUTION]
+> **At your own risk.** If you open or change your grinder and it breaks, it is on you. The authors are not responsible for damage, injury or a lost warranty. Mains voltage can kill, and a motor driven outside its original speed range can burn. Nobody has built or tested this mod yet. Read the whole project and every warning before you touch anything.
+>
 > Do not order parts 8 to 13 yet. Their material is not final. Buy the motor, the battery and the encoder first and measure them.
 
 [Print this guide (PDF)](pdf/guide-doser.pdf) · [Files to print and order](../hardware/hopper/README.md) · [Back to the start](../README.md)
@@ -20,7 +22,7 @@ The doser hopper drops the beans slowly with a motor and an auger. It has its ow
 
 <img src="img/steps/doser-parts.png" width="860" alt="Every part and screw of this guide. The list below names them.">
 
-Parts: **1** base (seen from below), **2** lid, **3** lock knob, **7** clear bowl, **8** doser module, **9** auger, **10** front plug, **11** cradle, **12** hatch, **13** speed knob, **A** motor, Adafruit 4641, **B** battery, Adafruit 1578, **C** XIAO ESP32C6 board, **D** DRV8833 motor driver, **E** Bourns PEC11R encoder.
+Parts: **1** base (seen from below), **2** lid, **3** lock knob, **7** clear bowl, **8** doser module, **9** auger, **10** front plug, **11** cradle, **12** hatch, **13** doser knob, **A** motor, Adafruit 4641, **B** battery, Adafruit 1578, **C** XIAO ESP32C6 board, **D** DRV8833 motor driver, **E** Bourns PEC11R encoder.
 
 | Quantity | Screw or small part | Remark |
 |---:|---|---|
@@ -173,9 +175,9 @@ Tools: screwdriver and hex keys, epoxy glue, soldering iron, multimeter, 4.2 mm 
 
 **You should see:** the hatch no longer moves.
 
-## Step 12. Put the speed knob on
+## Step 12. Put the doser knob on
 
-<img src="img/steps/doser-12.jpg" width="560" alt="Step 12. Put the speed knob on">
+<img src="img/steps/doser-12.jpg" width="560" alt="Step 12. Put the doser knob on">
 
 1. Line up the flat of knob 13 with the flat of the shaft.
 2. Push it on.

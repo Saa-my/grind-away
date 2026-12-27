@@ -91,10 +91,11 @@ def sheet(guide, G):
     save(f"steps/{guide}-parts", g, W, y + 60)
 
 # ------------------------------------------------------------------ pages
+RISK = "If you open or change your grinder and it breaks, it is on you. The authors are not responsible for damage, injury or a lost warranty. Mains voltage can kill, and a motor driven outside its original speed range can burn. Nobody has built or tested this mod yet. Read the whole project and every warning before you touch anything."
 def pictures(guide, i, s): return [f"steps/{p}.png" if p in DRAWN else f"{p}.png" for p in s["pic"]] if "pic" in s else [f"steps/{guide}-{i:02}.jpg"]
 def markdown(guide, G):
     o = ["<!-- Written by tools/guides.py from tools/steps.py. Edit steps.py, not this page. -->", f"# {G['title']}, assembly guide", "", G["intro"], "", f'<img src="img/{G["hero"]}.jpg" width="720" alt="3D render of the {G["title"].lower()} on the grinder">', ""]
-    if G.get("banner"): o += ["> [!CAUTION]", "> " + G["banner"], ""]
+    o += ["> [!CAUTION]", "> **At your own risk.** " + RISK] + ([">", "> " + G["banner"]] if G.get("banner") else []) + [""]
     o += [f"[Print this guide (PDF)](pdf/{G['file']}.pdf) · [Files to print and order](../hardware/{G['folder']}/README.md) · [Back to the start](../README.md)", "", "## Before you start", ""] + ["- " + b for b in G["before"]]
     o += ["", "## What you need", "", f'<img src="img/steps/{guide}-parts.png" width="860" alt="Every part and screw of this guide. The list below names them.">', "", "Parts: " + ", ".join(f"**{n}** {t[0].lower() + t[1:] if t[1].islower() and t.split()[0] not in ('Waveshare', 'Grayhill', 'Bourns') else t}" for n, t in G["parts"]) + ".", "", "| Quantity | Screw or small part | Remark |", "|---:|---|---|"] + [f"| {q} | {t} | {n} |" for q, t, _, _, _, n in G["screws"]]
     o += ["", "Tools: " + ", ".join(t[0].lower() + t[1:] if not t.startswith(("USB",)) else t for t in G["tools"]) + "."]
@@ -114,7 +115,7 @@ CSS = FONT + """@page{size:A4;margin:12mm 13mm 15mm;@bottom-left{content:"TITLE.
 .step{break-inside:avoid;border-top:.5mm solid #1b1e22;padding:3mm 0 5mm}.step h3{display:flex;gap:3mm;align-items:center;font-size:17pt;margin:0 0 3mm;line-height:1.1}.step h3 span{background:#e07a00;color:#fff;border-radius:2mm;min-width:10mm;text-align:center;padding:1mm 2mm}.two{display:grid;grid-template-columns:106mm 1fr;gap:5mm}.two img{width:106mm}.wide img{max-width:100%;max-height:92mm;margin:0 auto 3mm}.need{color:#1b62b5;font-weight:700;margin:0 0 2mm}.note{font-size:9.5pt;color:#5d6670}"""
 def pdf(guide, G):
     E = lambda t: re.sub(r"\[([^]]+)\]\(([^)]+)\)", lambda m: f"{m[1]} (docs/{m[2]})", html.escape(t)); li = lambda l: "".join(f"<li>{E(x)}</li>" for x in l); pic = lambda p: f'<img src="file://{IMG}/{p}">'
-    h = f'<h1>{E(G["title"])}</h1><p>Assembly guide for the Timemore 078S mod. {E(G["intro"])}</p>' + (f'<div class="ban">{E(G["banner"])}</div>' if G.get("banner") else "") + f'<img class="hero" src="file://{IMG}/{G["hero"]}.jpg"><div class="warn"><b>Before you start</b><ul>{li(G["before"])}</ul></div><h2>Tools</h2><ul>{li(G["tools"])}</ul><img class="sheet" src="file://{IMG}/steps/{guide}-parts.png"><div style="break-after:page"></div>'
+    h = f'<h1>{E(G["title"])}</h1><p>Assembly guide for the Timemore 078S mod. {E(G["intro"])}</p><div class="ban">At your own risk. {E(RISK)}</div>' + (f'<div class="ban">{E(G["banner"])}</div>' if G.get("banner") else "") + f'<img class="hero" src="file://{IMG}/{G["hero"]}.jpg"><div class="warn"><b>Before you start</b><ul>{li(G["before"])}</ul></div><h2>Tools</h2><ul>{li(G["tools"])}</ul><img class="sheet" src="file://{IMG}/steps/{guide}-parts.png"><div style="break-after:page"></div>'
     for i, s in enumerate(G["steps"], 1):
         body = (f'<div class="warn"><b>Warning.</b> {E(s["w"])}</div>' if s.get("w") else "") + (f'<p class="need">You need {E(join(s["n"]))}.</p>' if s.get("n") else "") + f'<ol>{li(s["d"])}</ol><div class="ok"><b>You should see:</b> {E(low(s["s"]))}</div>' + (f'<p class="note">{E(s["note"])}</p>' if s.get("note") else "")
         pics = "".join(pic(p) for p in pictures(guide, i, s)); h += f'<div class="step"><h3><span>{i}</span>{E(s["t"])}</h3><div class="{"wide" if "pic" in s else "two"}"><div>{pics}</div><div>{body}</div></div></div>'

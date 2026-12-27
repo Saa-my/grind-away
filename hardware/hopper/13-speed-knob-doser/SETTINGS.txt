@@ -1,7 +1,7 @@
 13-speed-knob-doser
 ===================
 
-Speed knob of the doser.
+Doser knob.
 DO NOT ORDER YET. The nylon is expensive and the choice of material is not final. Measure
 the motor, the battery and the encoder first.
 Estimated price: $1.60 without shipping or taxes.

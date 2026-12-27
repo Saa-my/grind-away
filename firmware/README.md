@@ -52,6 +52,8 @@ The comments are in English. The names in the code are in French. These are the 
 | `vue`, `ligne` | screen view, line | `veille` | sleep |
 | `molette`, `poussoir` | knob rotation, knob press | `appui`, `geste` | press, gesture |
 | `bloque`, `recul` | jammed, reversing | `panne` | fault |
+| `prend` | the screen sets the speed | `calibre` | speed calibrated |
+| `dLent`, `dVite` | voltage for the slowest and the fastest speed | `inattendu` | rotation the screen did not ask for |
 
 ## Font
 
