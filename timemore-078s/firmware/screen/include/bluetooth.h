@@ -68,7 +68,8 @@ inline void tache(void *) {
     if (pret) {
       if (t - tRepete >= REPETE_MS) { tRepete = t; envoie(true); }
       if (permis && !recu && t - tLien > 10000) c->disconnect();                         // connected but no weight: start again
-      if (permis && recu && t - dernierT > 1000) { Lu l{dernierG, t}; dernierT = t; xQueueSend(lus, &l, 0); }      // a scale that says nothing while the weight does not change
+      uint32_t vu = dernierT, ici = millis();                                            // in this order: a weight may arrive at any time
+      if (permis && recu && ici - vu > 1000) { Lu l{dernierG, ici}; dernierT = ici; xQueueSend(lus, &l, 0); }      // a scale that says nothing while the weight does not change
     }
     if (s->isScanning() && (!veut || q != cherchait)) s->stop();
     cherchait = q;

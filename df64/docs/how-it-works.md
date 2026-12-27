@@ -44,7 +44,7 @@ Leave the original button **pressed in**. The plug then starts and stops the mot
 |---|---|
 | The screen or its supply stops during a dose | The plug cuts by itself after 60 seconds at most |
 | The Wi-Fi is lost during a dose | The screen shows `Plug lost: use the button`. Press the original button and leave it out until the plug is off. The plug cuts after 60 seconds at most |
-| The scale stops during a dose | The screen shows `Weight lost: press to stop`, and stops after 55 seconds at most |
+| The scale stops during a dose | The screen shows `Weight lost: press to stop`, and stops after 55 seconds at most. With a [Bluetooth scale](../../docs/bluetooth-scales.md) it shows `Weight lost: stopped`, and stops the motor within 5 seconds |
 | No coffee falls | The screen stops the motor after 8 seconds |
 | The power comes back after a cut | The plug stays off |
 | The contact inside the plug sticks | The screen shows `Still on: use the button`. **Only the original button or the wall socket can stop the motor** |

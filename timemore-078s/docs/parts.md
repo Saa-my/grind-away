@@ -15,6 +15,8 @@ Build one module at a time. The screen and the dock need no work inside the grin
 | Simple hopper | none | about $39 | after gauge 0 fits |
 | Doser hopper | about €30 to €35 | about $109 | **no**, its parts can still change |
 
+With a [Bluetooth scale](../../docs/bluetooth-scales.md) you need neither the dock nor its HX711 module.
+
 The prices were read or calculated on 26 December 2026. They leave out shipping, taxes, screws, glue and cables.
 
 ## Step 1: print the three gauges

@@ -12,6 +12,8 @@ Eight cables join the modules. The *nose* is the shell that holds the screen and
 >
 > **The files of the link board are not in this repository. Never connect the screen to the motherboard without it.**
 
+With a [Bluetooth scale](../../docs/bluetooth-scales.md) you need neither the dock nor its HX711 module, so you leave out cables 7 and 8.
+
 The colours are a suggestion. If you change them, keep one colour for one signal and label both ends.
 
 | Cable | From | To | Where it is | Guide |

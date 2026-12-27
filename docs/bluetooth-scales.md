@@ -43,7 +43,7 @@ The screen remembers the scale. Next time, switch the scale on and wait for the 
 - **Set the zero with the knob of the screen.** The screen keeps its own zero and does not send it to the scale. The two displays can therefore show different weights.
 - **Do not press the tare of the scale during a dose.** The screen reads it as a cup that somebody removed, and it stops the motor.
 - **If the weight is lost during a dose, the motor stops.** The screen never starts it again by itself. If the scale goes silent, this takes up to 1.5 seconds once coffee falls, and up to 5 seconds before.
-- **The screen looks for the scale only when the motor is stopped.** During a dose the radio stays free for the smart plug.
+- **The screen looks for the scale only when the motor is stopped.** On the DF64 and the Niche Zero, the scale and the smart plug still share one radio during a dose. Nobody has measured if this delays the order to stop.
 - **The first doses can be wrong by a gram or more.** The screen corrects its forecast after each one. In our simulation, the error was about 0.3 g at worst after five doses. A real grinder and a real scale can do worse.
 
 > [!WARNING]

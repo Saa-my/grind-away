@@ -46,7 +46,7 @@ Leave the toggle **on**. The plug then starts and stops the motor.
 |---|---|
 | The screen or its charger stops during a dose | The plug cuts by itself after 60 seconds at most |
 | The Wi-Fi is lost during a dose | The screen shows `Plug lost: use the toggle`. Move the toggle to off and leave it off until the plug is off. The plug cuts after 60 seconds at most |
-| The scale stops during a dose | The screen shows `Weight lost: press to stop`, and stops after 55 seconds at most |
+| The scale stops during a dose | The screen shows `Weight lost: press to stop`, and stops after 55 seconds at most. With a [Bluetooth scale](../../docs/bluetooth-scales.md) it shows `Weight lost: stopped`, and stops the motor within 5 seconds |
 | No coffee falls | The screen stops the motor after 8 seconds |
 | The power comes back after a cut | The plug stays off |
 | The contact inside the plug sticks | The screen shows `Still on: use the toggle`. **Only the toggle or the wall socket can stop the motor** |
