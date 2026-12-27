@@ -339,7 +339,7 @@ Tools: hex keys, with a 4 mm ball-end key, epoxy glue, soldering iron, foam tape
 > First push the dock forward by hand. If the grinder tips, do not put a portafilter on it.
 
 1. Slide a sheet of paper under the tray, empty and then loaded.
-2. Turn the screen on. Hold the knob for 2 seconds to open the menu.
+2. Leave the grinder unplugged. Power the screen through the link board on the table, as in [First start](first-start.md). Hold the knob for 2 seconds to open the menu.
 3. Choose “Calibrate scale” and follow the screen with a known mass.
 4. Do it for the tray and then for the fork.
 
