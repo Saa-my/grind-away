@@ -91,7 +91,7 @@ def sheet(guide, G):
     save(f"steps/{guide}-parts", g, W, y + 60)
 
 # ------------------------------------------------------------------ pages
-RISK = "If you open or change your grinder and it breaks, it is on you. The authors are not responsible for damage, injury or a lost warranty. Mains voltage can kill, and a motor driven outside its original speed range can burn. Nobody has built or tested this mod yet. Read the whole project and every warning before you touch anything."
+RISK = "If you open or change your grinder and it breaks, you alone are responsible. The authors are not responsible for damage, injury or a lost warranty. Mains voltage can kill, and a motor driven outside its original speed range can burn. Nobody has built or tested this mod yet. Read the whole project and every warning before you touch anything."
 def pictures(guide, i, s): return [f"steps/{p}.png" if p in DRAWN else f"{p}.png" for p in s["pic"]] if "pic" in s else [f"steps/{guide}-{i:02}.jpg"]
 def markdown(guide, G):
     o = ["<!-- Written by tools/guides.py from tools/steps.py. Edit steps.py, not this page. -->", f"# {G['title']}, assembly guide", "", G["intro"], "", f'<img src="img/{G["hero"]}.jpg" width="720" alt="3D render of the {G["title"].lower()} on the grinder">', ""]

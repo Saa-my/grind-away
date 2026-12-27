@@ -6,7 +6,7 @@ A round screen sits on the coffee chute, in a smooth shell. Its outer ring turns
 <img src="img/screen-close.jpg" width="720" alt="3D render of the screen and knob on the grinder">
 
 > [!CAUTION]
-> **At your own risk.** If you open or change your grinder and it breaks, it is on you. The authors are not responsible for damage, injury or a lost warranty. Mains voltage can kill, and the burrs can start when you do not expect it. Nobody has built or tested this mod yet. Read the whole project and every warning before you touch anything.
+> **At your own risk.** If you open or change your grinder and it breaks, you alone are responsible. The authors are not responsible for damage, injury or a lost warranty. Mains voltage can kill, and the burrs can start when you do not expect it. Nobody has built or tested this mod yet. Read the whole project and every warning before you touch anything.
 >
 > Never use a metal part or a longer screw on the chute. The ionizer of the grinder is behind this wall, and nobody has checked where its live parts are.
 
@@ -96,8 +96,8 @@ Tools: hex key for M3 grub screws, 1.5 mm, epoxy glue, multimeter, small screwdr
 
 1. Find the + wire of the pigtail with the multimeter, as [the 12 V test](wiring.md#before-you-connect-the-12-v-supply) says. Then pull the supply out of the wall and off the pigtail.
 2. Cut one plug off the Grove cable.
-3. Grove cable: put its cut end into the round housing from the front, and pull it out through the small hole at the lower left. Its plug stays inside.
-4. 12 V pigtail: put its two bare wires into the same small hole from outside, and pull them out at the front. Its socket stays outside.
+3. Put the cut end of the Grove cable into the round housing from the front, and pull it out through the small hole at the lower left. Its plug stays inside.
+4. Put the two bare wires of the 12 V pigtail into the same small hole from outside, and pull them out at the front. Its socket stays outside.
 5. Put the 12 V wires in green plug B as [the wiring page](wiring.md) shows, and tighten its two screws.
 6. Push plug B and Grove plug C into the screen.
 

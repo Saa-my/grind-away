@@ -6,7 +6,7 @@ The clear hopper holds about 170 to 230 g of beans. It follows the tilt of the g
 <img src="img/hopper-close.jpg" width="720" alt="3D render of the clear hopper on the grinder">
 
 > [!CAUTION]
-> **At your own risk.** If you open or change your grinder and it breaks, it is on you. The authors are not responsible for damage, injury or a lost warranty. Mains voltage can kill, and the burrs can start when you do not expect it. Nobody has built or tested this mod yet. Read the whole project and every warning before you touch anything.
+> **At your own risk.** If you open or change your grinder and it breaks, you alone are responsible. The authors are not responsible for damage, injury or a lost warranty. Mains voltage can kill, and the burrs can start when you do not expect it. Nobody has built or tested this mod yet. Read the whole project and every warning before you touch anything.
 >
 > The original lid stops the motor when you open it. With this hopper the motor can run with the hopper removed. Always pull the plug out before you remove the hopper or put a hand near the burrs.
 
@@ -160,6 +160,6 @@ Tools: hex key for M3, epoxy glue, 4.2 mm drill bit, turned by hand, fine sandpa
 
 ## After the last step
 
-- To set the grind, close the gate, let the grinder run empty, stop it, pull the plug out, and then remove the hopper. Turn the original funnel: clockwise is finer.
+- To set the grind, close the gate, let the grinder run empty, stop it, pull the plug out, and then remove the hopper. Then turn the original funnel. Clockwise is finer.
 - Go on with [First start](first-start.md).
 - Keep the printed parts out of the dishwasher and out of full sun. The resin bends at about 53 to 59 °C.

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<rect width="1024" height="1024" fill="#1b1c1f"/>
+<g fill="none" stroke-width="56" stroke-linecap="round">
+<path d="M512.0 122.0 A390 390 0 1 1 511.9 122.0" stroke="#35373c"/>
+<path d="M512.0 122.0 A390 390 0 1 1 122.0 512.0" stroke="#74d392"/>
+</g>
+<g transform="rotate(32 512 512) translate(512 512) scale(1.22) translate(-512 -512)">
+<ellipse cx="512" cy="512" rx="150" ry="212" fill="#f1ece4"/>
+<path d="M512 280 C606 392 570 452 512 512 S418 632 512 744" fill="none" stroke="#1b1c1f" stroke-width="34"/>
+</g>
+</svg>

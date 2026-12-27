@@ -1,12 +1,12 @@
 <!-- Written by tools/guides.py from tools/steps.py. Edit steps.py, not this page. -->
 # Doser hopper, assembly guide
 
-The doser hopper drops the beans slowly with a motor and an auger. It has its own battery and talks to the screen by radio, so no wire joins it to the grinder.
+The doser hopper drops the beans slowly with a motor and an auger. It has its own battery and exchanges messages with the screen by radio, so no wire joins it to the grinder.
 
 <img src="img/hopper-close.jpg" width="720" alt="3D render of the doser hopper on the grinder">
 
 > [!CAUTION]
-> **At your own risk.** If you open or change your grinder and it breaks, it is on you. The authors are not responsible for damage, injury or a lost warranty. Mains voltage can kill, and a motor driven outside its original speed range can burn. Nobody has built or tested this mod yet. Read the whole project and every warning before you touch anything.
+> **At your own risk.** If you open or change your grinder and it breaks, you alone are responsible. The authors are not responsible for damage, injury or a lost warranty. Mains voltage can kill, and a motor driven outside its original speed range can burn. Nobody has built or tested this mod yet. Read the whole project and every warning before you touch anything.
 >
 > Do not order parts 8 to 13 yet. Their material is not final. Buy the motor, the battery and the encoder first and measure them.
 

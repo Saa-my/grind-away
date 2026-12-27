@@ -1,7 +1,7 @@
 # Daily use
 
 > [!CAUTION]
-> **At your own risk.** If you open or change your grinder and it breaks, it is on you. The authors are not responsible for damage, injury or a lost warranty. Mains voltage can kill, and the burrs can start when you do not expect it. Nobody has built or tested this mod yet. Read the whole project and every warning before you touch anything.
+> **At your own risk.** If you open or change your grinder and it breaks, you alone are responsible. The authors are not responsible for damage, injury or a lost warranty. Mains voltage can kill, and the burrs can start when you do not expect it. Nobody has built or tested this mod yet. Read the whole project and every warning before you touch anything.
 
 [Back to the start](../README.md)
 
@@ -49,7 +49,7 @@ On this grinder you turn the funnel to set the grind, so the hopper must come of
 4. Turn the funnel. Clockwise is finer. The factory setting is 20.
 5. Put the hopper back, lock it, and then plug the grinder in.
 
-If you change the setting several times a day, this hopper is not for you. Use the grinder with its original lid, one dose at a time. The screen and the scale work in the same way.
+If you change the setting several times a day, do not build this hopper. Use the grinder with its original lid, one dose at a time. The screen and the scale work in the same way.
 
 ## What the screen says
 
@@ -74,7 +74,7 @@ If you change the setting several times a day, this hopper is not for you. Use t
 
 ## Without the screen
 
-Press the button of the smart plug. The motor runs until you press it again, 60 seconds at most. If you stop the motor with the toggle, the plug stays on for the rest of the 60 seconds, and the toggle can start the motor again. Pull the plug out before you touch anything. You can also plug the grinder straight into the wall and use its toggle as before.
+Press the button of the smart plug. The motor runs until you press it again, 60 seconds at most. If you stop the motor with the toggle, the plug stays on for the rest of the 60 seconds. The toggle can then start the motor again. Pull the plug out before you touch anything. You can also plug the grinder straight into the wall and use its toggle as before.
 
 ## Cleaning
 

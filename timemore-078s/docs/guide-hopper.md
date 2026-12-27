@@ -6,7 +6,7 @@ The simple hopper replaces the original one. It has a clear bowl and a gate that
 <img src="img/simple-hopper.jpg" width="720" alt="3D render of the simple hopper on the grinder">
 
 > [!CAUTION]
-> **At your own risk.** If you open or change your grinder and it breaks, it is on you. The authors are not responsible for damage, injury or a lost warranty. Mains voltage can kill, and a motor driven outside its original speed range can burn. Nobody has built or tested this mod yet. Read the whole project and every warning before you touch anything.
+> **At your own risk.** If you open or change your grinder and it breaks, you alone are responsible. The authors are not responsible for damage, injury or a lost warranty. Mains voltage can kill, and a motor driven outside its original speed range can burn. Nobody has built or tested this mod yet. Read the whole project and every warning before you touch anything.
 
 [Print this guide (PDF)](pdf/guide-hopper.pdf) · [Files to print and order](../hardware/hopper/README.md) · [Back to the start](../README.md)
 

@@ -1,7 +1,7 @@
 # How it works
 
 > [!CAUTION]
-> **At your own risk.** If you open or change your grinder and it breaks, it is on you. The authors are not responsible for damage, injury or a lost warranty. Mains voltage can kill, and the burrs can start when you do not expect it. Nobody has built or tested this mod yet. Read the whole project and every warning before you touch anything.
+> **At your own risk.** If you open or change your grinder and it breaks, you alone are responsible. The authors are not responsible for damage, injury or a lost warranty. Mains voltage can kill, and the burrs can start when you do not expect it. Nobody has built or tested this mod yet. Read the whole project and every warning before you touch anything.
 
 [Back to the start](../README.md)
 
@@ -34,7 +34,7 @@ The Niche Zero has one speed and no speed control. Adding one would mean a new m
 
 Leave the toggle **on**. The plug then starts and stops the motor.
 
-- **The toggle can always stop the motor.** When the screen is on and finds the plug, it sees that the watts fall and cuts the plug too. The motor then stays off when you move the toggle back. **Without the screen or its Wi-Fi, the plug can stay on for up to 60 seconds, and moving the toggle back starts the motor again.** Leave the toggle off and pull the plug out.
+- **The toggle can always stop the motor.** When the screen is on and finds the plug, it reads the drop in watts and cuts the plug too. The motor then stays off when you move the toggle back. **Without the screen or its Wi-Fi, the plug can stay on for up to 60 seconds, and moving the toggle back starts the motor again.** Leave the toggle off and pull the plug out.
 - **The toggle alone cannot start the motor**, because the plug is off. Press the button of the plug, or plug the grinder straight into the wall.
 - **The button of the plug starts a dose too.** The screen joins in and stops at the dose. Without the screen, the plug cuts after 60 seconds.
 
@@ -54,7 +54,7 @@ Leave the toggle **on**. The plug then starts and stops the motor.
 
 ## How it stops at the right weight
 
-Coffee keeps falling after the motor stops. The screen measures the flow, guesses how much will still fall, and stops early. After each dose it compares its guess with the final weight and corrects itself.
+Coffee keeps falling after the motor stops. The screen measures the flow, estimates how much will still fall, and stops early. After each dose it compares its estimate with the final weight and corrects the next one.
 
 ## The lid switch
 

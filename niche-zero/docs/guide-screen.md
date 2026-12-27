@@ -6,7 +6,7 @@ A round screen takes the place of the logo. Its outer ring turns and its front i
 <img src="img/screen-close.jpg" width="720" alt="3D render of the screen and knob on the grinder">
 
 > [!CAUTION]
-> **At your own risk.** If you open or change your grinder and it breaks, it is on you. The authors are not responsible for damage, injury or a lost warranty. Mains voltage can kill, and the burrs can start when you do not expect it. Nobody has built or tested this mod yet. Read the whole project and every warning before you touch anything.
+> **At your own risk.** If you open or change your grinder and it breaks, you alone are responsible. The authors are not responsible for damage, injury or a lost warranty. Mains voltage can kill, and the burrs can start when you do not expect it. Nobody has built or tested this mod yet. Read the whole project and every warning before you touch anything.
 
 [Print this guide (PDF)](pdf/guide-screen.pdf) · [Files to print and order](../hardware/screen/README.md) · [Back to the start](../README.md)
 

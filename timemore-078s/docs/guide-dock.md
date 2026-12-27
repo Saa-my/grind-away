@@ -6,7 +6,7 @@ The dock holds a cup or a portafilter under the spout and weighs it while the gr
 <img src="img/side.jpg" width="720" alt="3D render of the scale dock on the grinder">
 
 > [!CAUTION]
-> **At your own risk.** If you open or change your grinder and it breaks, it is on you. The authors are not responsible for damage, injury or a lost warranty. Mains voltage can kill, and a motor driven outside its original speed range can burn. Nobody has built or tested this mod yet. Read the whole project and every warning before you touch anything.
+> **At your own risk.** If you open or change your grinder and it breaks, you alone are responsible. The authors are not responsible for damage, injury or a lost warranty. Mains voltage can kill, and a motor driven outside its original speed range can burn. Nobody has built or tested this mod yet. Read the whole project and every warning before you touch anything.
 
 [Print this guide (PDF)](pdf/guide-dock.pdf) · [Files to print and order](../hardware/dock/README.md) · [Back to the start](../README.md)
 
@@ -82,7 +82,7 @@ Tools: hex keys, with a 4 mm ball-end key, epoxy glue, soldering iron, foam tape
 <img src="img/steps/dock-04.jpg" width="560" alt="Step 4. Carrier, 6 inserts">
 
 > [!WARNING]
-> No insert may stick out behind the front face. It would touch the housing and spoil the weight.
+> No insert may stick out behind the front face. It would touch the housing and make the weight wrong.
 
 **You need** 4 M4 inserts and 2 M3 inserts.
 
@@ -343,7 +343,7 @@ Tools: hex keys, with a 4 mm ball-end key, epoxy glue, soldering iron, foam tape
 
 1. Slide a sheet of paper under the tray, empty and then loaded.
 2. Leave the grinder unplugged. Power the screen through the link board on the table, as in [First start](first-start.md). Hold the knob for 2 seconds to open the menu.
-3. Choose “Calibrate scale” and follow the screen with a known mass.
+3. Choose `Calibrate scale` and follow the screen with a known mass.
 4. Do it for the tray and then for the fork.
 
 **You should see:** the paper slides freely, and the screen shows the weight of your mass.

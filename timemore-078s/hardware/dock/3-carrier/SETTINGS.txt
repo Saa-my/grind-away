@@ -44,7 +44,7 @@ WHEN IT ARRIVES
 - Try each insert dry. Then glue it with epoxy, level with the surface. Never use a hot
   iron, because the resin can crack. Keep the glue out of the thread. Let it harden before
   you put a screw in.
-- Check that no insert sticks out behind the front face. It would touch the housing and
-  spoil the weight.
+- Check that no insert sticks out behind the front face. It would touch the housing and make
+  the weight wrong.
 - The resin bends at about 59 °C and dislikes sunlight. Keep it out of the dishwasher. It
   breaks more easily than nylon, so tighten the screws gently.

@@ -1,7 +1,7 @@
 # How it works
 
 > [!CAUTION]
-> **At your own risk.** If you open or change your grinder and it breaks, it is on you. The authors are not responsible for damage, injury or a lost warranty. Mains voltage can kill, and the burrs can start when you do not expect it. Nobody has built or tested this mod yet. Read the whole project and every warning before you touch anything.
+> **At your own risk.** If you open or change your grinder and it breaks, you alone are responsible. The authors are not responsible for damage, injury or a lost warranty. Mains voltage can kill, and the burrs can start when you do not expect it. Nobody has built or tested this mod yet. Read the whole project and every warning before you touch anything.
 
 [Back to the start](../README.md)
 
@@ -18,7 +18,7 @@ The grinder plugs into a smart plug. The screen weighs the coffee and tells the 
 
 ## Why there is no link board inside the grinder
 
-The Timemore 078S has a motor board with low-voltage controls, so its mod uses a link board. The DF64 Gen 2 has none. Videos of the inside show a mains button, a motor with its capacitor, an earth wire and a small black box, probably the supply of the ionizer: [one](https://www.youtube.com/watch?v=748Fw_wHJ7M), [two](https://www.youtube.com/watch?v=v_oNEz2sXsU). [A third video](https://www.youtube.com/watch?v=ZrcPIcrpn2k) shows that the button has two wires and stays pressed in. It carries the current of the motor.
+The Timemore 078S has a motor board with low-voltage controls, so its mod uses a link board. The DF64 Gen 2 has none. Videos of the inside show a mains button, a motor with its capacitor and an earth wire. They also show a small black box, probably the supply of the ionizer. See [video one](https://www.youtube.com/watch?v=748Fw_wHJ7M), [video two](https://www.youtube.com/watch?v=v_oNEz2sXsU). [A third video](https://www.youtube.com/watch?v=ZrcPIcrpn2k) shows that the button has two wires and stays pressed in. It carries the current of the motor.
 
 So everything inside is at mains voltage. For this reason the mod stays outside the grinder:
 
@@ -32,7 +32,7 @@ The motor has one speed. This project does not add a speed control.
 
 Leave the original button **pressed in**. The plug then starts and stops the motor.
 
-- **The original button can always stop the motor.** Press it, and it comes out. When the screen is on and finds the plug, it sees that the watts fall and cuts the plug too. The motor then stays off when you press the button in again. **Without the screen or its Wi-Fi, the plug can stay on for up to 60 seconds, and pressing the button in starts the motor again.** Leave the button out and pull the plug out of the wall.
+- **The original button can always stop the motor.** Press it, and it comes out. When the screen is on and finds the plug, it reads the drop in watts and cuts the plug too. The motor then stays off when you press the button in again. **Without the screen or its Wi-Fi, the plug can stay on for up to 60 seconds, and pressing the button in starts the motor again.** Leave the button out and pull the plug out of the wall.
 - **The original button alone cannot start the motor**, because the plug is off. Press the button of the plug, or plug the grinder straight into the wall.
 - **The button of the plug starts a dose too.** The screen joins in and stops at the dose. Without the screen, the plug cuts after 60 seconds.
 
@@ -50,7 +50,7 @@ Leave the original button **pressed in**. The plug then starts and stops the mot
 > [!WARNING]
 > **The maker of the plug gives 12 A and 2500 W for resistive loads, such as a heater.** We found no number for motors. A motor takes a high current when it starts, and this can wear the contact of the plug or make it stick. This has not been tried. Do the [checks](checks.md) and keep the original button within reach.
 
-## The stronger build: a contactor
+## The stronger build, a contactor
 
 A contactor is a switch made for motors. **Only an electrician may build this box.** The box is closed, stands between the wall and the grinder, and does the work of the smart plug.
 
@@ -75,14 +75,14 @@ This table says which part does what. It is not a wiring plan.
 | Safety | What this mod changes | What you must do |
 |---|---|---|
 | Original button | It stays pressed in. It still cuts the motor | Know where it is, and keep it free |
-| Power cut | Better: the plug stays off when the power comes back. **Straight on the wall with the button in, the grinder starts again by itself**, as before | Press the button out and unplug before you touch anything |
+| Power cut | The plug stays off when the power comes back. **Straight on the wall with the button in, the grinder starts again by itself**, as before | Press the button out and unplug before you touch anything |
 | Heat protection of the motor | Nothing. It may reset by itself | If a hot motor stops, pull the plug out and wait 30 minutes |
-| Stop after 45 seconds | Some manuals speak of it. We found no part that can do it in the Gen 2, so we do not count on it. The screen stops after 55 seconds and the plug after 60 | Do [part D of the checks](checks.md#part-d-the-grinder-straight-on-the-wall-empty) |
+| Stop after 45 seconds | Some manuals mention it. We found no part that can do it in the Gen 2, so we do not count on it. The screen stops after 55 seconds and the plug after 60 | Do [part D of the checks](checks.md#part-d-the-grinder-straight-on-the-wall-empty) |
 | Earth | Nothing | Never use an adapter without earth |
-| Access to the burrs | The hopper takes the place of the bellows. Its lid is held by 4 screws, and a fixed grid with square holes of 11.6 mm sits 85 mm above the top edge of the grinder | Never use the grinder without the lid. Never cut the grid. Always unplug before you remove the hopper |
+| Access to the burrs | The hopper takes the place of the bellows. Four screws hold its lid. A fixed grid with square holes of 11.6 mm sits 85 mm above the top edge of the grinder | Never use the grinder without the lid. Never cut the grid. Always unplug before you remove the hopper |
 
 ISO 13857 asks for at least 80 mm behind a square opening of 10 to 12 mm, for people of 14 years and older. We read this number in copies of the standard and not in the standard itself. **This distance is not made for small children. Keep them away.**
 
 ## How it stops at the right weight
 
-Coffee keeps falling after the motor stops. The screen measures the flow, guesses how much will still fall, and stops early. After each dose it compares its guess with the final weight and corrects itself.
+Coffee keeps falling after the motor stops. The screen measures the flow, estimates how much will still fall, and stops early. After each dose it compares its estimate with the final weight and corrects the next one.

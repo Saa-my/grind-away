@@ -6,7 +6,7 @@ The clear hopper holds about 160 to 215 g of beans. It follows the tilt of the g
 <img src="img/hopper-close.jpg" width="720" alt="3D render of the clear hopper on the grinder">
 
 > [!CAUTION]
-> **At your own risk.** If you open or change your grinder and it breaks, it is on you. The authors are not responsible for damage, injury or a lost warranty. Mains voltage can kill, and the burrs can start when you do not expect it. Nobody has built or tested this mod yet. Read the whole project and every warning before you touch anything.
+> **At your own risk.** If you open or change your grinder and it breaks, you alone are responsible. The authors are not responsible for damage, injury or a lost warranty. Mains voltage can kill, and the burrs can start when you do not expect it. Nobody has built or tested this mod yet. Read the whole project and every warning before you touch anything.
 >
 > The burrs are open when the hopper or its lid is off. Always pull the plug out before you remove the hopper or its lid, or put a hand near the burrs. The lid is held by 4 screws because it keeps fingers away from the burrs. Never use the grinder without it. Never cut the grid.
 

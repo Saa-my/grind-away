@@ -1,7 +1,7 @@
 # Daily use
 
 > [!CAUTION]
-> **At your own risk.** If you open or change your grinder and it breaks, it is on you. The authors are not responsible for damage, injury or a lost warranty. Mains voltage can kill, and the burrs can start when you do not expect it. Nobody has built or tested this mod yet. Read the whole project and every warning before you touch anything.
+> **At your own risk.** If you open or change your grinder and it breaks, you alone are responsible. The authors are not responsible for damage, injury or a lost warranty. Mains voltage can kill, and the burrs can start when you do not expect it. Nobody has built or tested this mod yet. Read the whole project and every warning before you touch anything.
 
 [Back to the start](../README.md)
 
@@ -77,7 +77,7 @@ The hopper stays on. The adjustment ring is under it, with 13 mm of free space o
 
 ## Without the screen
 
-Press the button of the smart plug. The motor runs until you press it again, 60 seconds at most. If you stop the motor with the original button, the plug stays on for the rest of the 60 seconds, and the button can start the motor again. Pull the plug out before you touch anything. You can also plug the grinder straight into the wall and use its button as before.
+Press the button of the smart plug. The motor runs until you press it again, 60 seconds at most. If you stop the motor with the original button, the plug stays on for the rest of the 60 seconds. The button can then start the motor again. Pull the plug out before you touch anything. You can also plug the grinder straight into the wall and use its button as before.
 
 ## Cleaning
 

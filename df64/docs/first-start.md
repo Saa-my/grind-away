@@ -1,7 +1,7 @@
 # First start
 
 > [!CAUTION]
-> **At your own risk.** If you open or change your grinder and it breaks, it is on you. The authors are not responsible for damage, injury or a lost warranty. Mains voltage can kill, and the burrs can start when you do not expect it. Nobody has built or tested this mod yet. Read the whole project and every warning before you touch anything.
+> **At your own risk.** If you open or change your grinder and it breaks, you alone are responsible. The authors are not responsible for damage, injury or a lost warranty. Mains voltage can kill, and the burrs can start when you do not expect it. Nobody has built or tested this mod yet. Read the whole project and every warning before you touch anything.
 
 [Back to the start](../README.md)
 
@@ -70,7 +70,7 @@ Go on in this order:
 
 ## 4. Calibrate the scale
 
-You need an object of known mass. 100 g is best. A kitchen scale can tell you the mass of a small object.
+You need an object of known mass. 100 g is best. You can weigh a small object on a kitchen scale.
 
 1. Hold the knob for 2 seconds. The menu opens.
 2. Turn to `Weigh` and choose `cup`.
@@ -97,7 +97,7 @@ You need an object of known mass. 100 g is best. A kitchen scale can tell you th
 4. Turn the knob to 10 g, and then press it. Keep a hand near the original button.
 5. Wait. The motor stops by itself.
 
-**You should see:** a weight close to 10 g. The first doses can be wrong by a gram or more. The screen learns from each one.
+**You should see:** a weight close to 10 g. The first doses can be wrong by a gram or more. The screen corrects its forecast after each one.
 
 If the motor strains or does not turn, press the original button and pull the plug out. Then go back to [part F of the checks](checks.md#part-f-starting-with-beans-in-the-burrs).
 

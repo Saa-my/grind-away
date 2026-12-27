@@ -34,7 +34,7 @@ CHECKED ON THE 3D MODEL
 - Thinnest wall: 0.95 mm, on a small area of the bar support. The grooves leave 1.0 mm. The
   minimum is 0.8 mm and the advice for this size is 1.5 mm. JLC3DP may ask a question when
   it reviews the file.
-- The part is solid on purpose. A hollow one would bend and spoil the weight.
+- The part is solid on purpose. A hollow one would bend and make the weight wrong.
 
 
 WHEN IT ARRIVES

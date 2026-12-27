@@ -1,7 +1,7 @@
 # Firmware
 
 > [!CAUTION]
-> **At your own risk.** If you open or change your grinder and it breaks, it is on you. The authors are not responsible for damage, injury or a lost warranty. Mains voltage can kill, and a motor driven outside its original speed range can burn. Nobody has built or tested this mod yet. Read the whole project and every warning before you touch anything.
+> **At your own risk.** If you open or change your grinder and it breaks, you alone are responsible. The authors are not responsible for damage, injury or a lost warranty. Mains voltage can kill, and a motor driven outside its original speed range can burn. Nobody has built or tested this mod yet. Read the whole project and every warning before you touch anything.
 >
 > **Do not change the speed limits.** This program is the only known protection of the motor against a speed outside its original range.
 
@@ -26,7 +26,7 @@ Run these commands from the `timemore-078s` folder. [First start](../docs/first-
 | `screen/include/views.h` | what each screen shows |
 | `screen/include/display.h` | drawing |
 | `doser/include/doser.h` | motor control, jams, battery |
-| `doser/include/command.h` | who decides: the knob or the radio |
+| `doser/include/command.h` | chooses between the knob and the radio |
 | `doser/include/link.h` | the radio messages, shared by both programs |
 
 ## Test without hardware
