@@ -38,7 +38,7 @@ sh firmware/screen/test/run.sh
 c++ -std=c++17 -Ifirmware/doser/include firmware/doser/test/logic.cpp -o /tmp/doser && /tmp/doser
 ```
 
-Both must answer `all good`. The [simulator](../simulator/) runs the same code in a browser.
+Both must answer `all good`.
 
 ## French names in the code
 

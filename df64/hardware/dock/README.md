@@ -44,7 +44,5 @@ The arms and the clips are nylon, because the portafilter can be hot. Resin bend
 
 The prices are **calculated** from the volume of the parts. Nobody asked for a quote. Every choice of the order form is in the `SETTINGS.txt` file of each part.
 
-[assembly-dock.step](assembly-dock.step) shows all the parts in place.
-
 > [!WARNING]
 > The sizes come from a 3D model made with shop photos and the few sizes that the maker gives. They can be wrong by 3 mm, and in some places by more. Do not order the final parts before the gauges fit.

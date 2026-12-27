@@ -40,7 +40,5 @@ No food safety certificate was found for these resins. Ask the supplier for a wr
 
 The prices are **calculated** from the volume of the parts. Nobody asked for a quote. Every choice of the order form is in the `SETTINGS.txt` file of each part.
 
-[assembly-hopper.step](assembly-hopper.step) shows all the parts in place.
-
 > [!WARNING]
 > The sizes come from a 3D model made with a patent and photos. They can be wrong by 3 mm, and in some places by more. Do not order the final parts before the gauges fit.

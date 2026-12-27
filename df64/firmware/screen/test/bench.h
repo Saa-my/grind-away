@@ -1,4 +1,4 @@
-// Fake smart plug, grinder and scale around the real program. Used by the tests and by the simulator. The grinder values are assumed.
+// Fake smart plug, grinder and scale around the real program. Used by the tests. The grinder values are assumed.
 #pragma once
 #include <algorithm>
 #include <cmath>

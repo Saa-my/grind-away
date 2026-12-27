@@ -23,7 +23,7 @@ One program runs in the M5Stack Dial. It uses PlatformIO and the Arduino framewo
 sh firmware/screen/test/run.sh
 ```
 
-It must answer `all good`. The [simulator](../simulator/) runs the same code in a browser. The program also compiles for the real chip. **It has never run on a real screen.**
+It must answer `all good`. The program also compiles for the real chip. **It has never run on a real screen.**
 
 The names in the code are in French, as in the [078S program](../../timemore-078s/firmware/README.md#french-names-in-the-code).
 

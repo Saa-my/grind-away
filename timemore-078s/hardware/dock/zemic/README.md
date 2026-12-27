@@ -19,5 +19,3 @@ The circuit changes too. Use a SparkFun 15242 board (NAU7802 chip) and its 17257
 | black | GND |
 | blue, SDA | GPIO16 |
 | yellow, SCL | GPIO21 |
-
-[assembly-dock-zemic.step](assembly-dock-zemic.step) shows this variant assembled.

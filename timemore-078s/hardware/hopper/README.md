@@ -46,5 +46,3 @@ Two hoppers share the same base, lid and lock knob. You can start with the simpl
 <!-- end -->
 
 The prices were calculated on 26 December 2026 from the rates of JLC3DP. They leave out shipping, taxes and surcharges.
-
-[assembly-simple.step](assembly-simple.step) and [assembly-doser.step](assembly-doser.step) show both hoppers assembled.

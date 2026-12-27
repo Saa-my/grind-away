@@ -44,4 +44,4 @@ You need one plate only, so the parts for one dock cost less than the sum of thi
 
 The prices were calculated on 26 December 2026 from the rates of JLC3DP. They leave out shipping, taxes and surcharges.
 
-[assembly-dock.step](assembly-dock.step) shows the whole dock in place. The [zemic](zemic/) folder has two replacement parts for a more precise and more expensive load cell.
+The [zemic](zemic/) folder has two replacement parts for a more precise and more expensive load cell.
