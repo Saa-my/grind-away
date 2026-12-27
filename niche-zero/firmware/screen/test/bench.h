@@ -2,6 +2,7 @@
 #pragma once
 #include <algorithm>
 #include <cmath>
+#include <vector>
 #include "views.h"
 
 struct Banc {
@@ -12,6 +13,10 @@ struct Banc {
   Ordre enCours = Ordre::RIEN; bool lecture = false;
   // grinder and scale
   bool bascule = true, balance = true, gobelet = true; float force = 0, grains = 0, dedans = 0, cafe = 0, etalon = 0, debit = 1.45f, transit = 1, vibre = .15f, choc = 0;
+  // Bluetooth scale: ten rounded readings per second, late, and delivered in packets when the radio is shared with Wi-Fi
+  bool bt = false, lien = true, muet = false; uint32_t rafale = 100; float lisse = 0, tareBt = 0; std::vector<std::pair<float, uint32_t>> attente;
+  void bluetooth() { bt = a.x.actif = true; lisse = masse(); a.charge(); }
+  void coupeLien() { lien = false; attente.clear(); a.b.perd(); }
   explicit Banc(bool neuf = false) { if (!neuf) a.r.pas[0] = a.r.pas[1] = PAS; a.charge(); a.m.reglee = true; }
   bool tourne() const { return (sortie || colle) && bascule; }
   float alea() { float s = 0; for (int k = 0; k < 12; k++) { gr = gr * 1664525 + 1013904223; s += (gr >> 16) / 65536.f; } return s - 6; }
@@ -32,7 +37,10 @@ struct Banc {
       if (tCoupe && t >= tCoupe) { sortie = false; tCoupe = 0; }
       force += ((tourne() ? 1 : 0) - force) * .01f; wVu += ((tourne() ? 150 : .4f) - wVu) * .002f / retardW;
       prise();
-      if (t % 12 == 0 && balance) { a.b.mesure((int32_t)((masse() + alea() * (force > .1f ? vibre : .02f) + choc) / PAS) + 5000, t, !a.m.tourne()); choc = 0; }
+      if (t % 10 == 0) lisse += (masse() - lisse) * .04f;
+      if (bt && lien && !muet && t % 100 == 0) attente.push_back({roundf((lisse - tareBt + alea() * .03f) * 10) / 10, t});
+      if (bt && t % rafale == 0) { for (auto &l : attente) a.b.mesure((int32_t)lroundf(l.first / Externe::PAS), t, !a.m.tourne()); attente.clear(); }
+      if (t % 12 == 0 && balance && !bt) { a.b.mesure((int32_t)((masse() + alea() * (force > .1f ? vibre : .02f) + choc) / PAS) + 5000, t, !a.m.tourne()); choc = 0; }
       if (t % 6 == 0) { a.pousse(bas, t); if (crans) { a.molette(crans, t); crans = 0; } a.m.pas(t); a.pas(t); }
       if (t % 20) continue;
       float p = std::min(grains, force * debit * .02f); grains -= p; dedans += p; p = dedans * std::min(1.f, force * .02f / transit); dedans -= p; if (gobelet) cafe += p;

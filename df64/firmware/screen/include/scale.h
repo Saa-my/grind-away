@@ -1,11 +1,11 @@
-// Weighing filter for the NAU7802 (80 readings/s). No hardware needed.
+// Weighing filter for the NAU7802 (80 readings/s) or a Bluetooth scale (5 to 10 readings/s). No hardware needed.
 #pragma once
 #include <math.h>
 #include <stdint.h>
 
 struct Balance {
   static constexpr int N = 40;
-  static constexpr uint32_t MUETTE_MS = 500;
+  uint32_t muette = 500;                      // ms without a reading before the scale counts as absent
   int cadence = 80;                           // readings per second, 80 or 10
   float pas = 0;                              // grams per converter count, 0 = not calibrated
   float zero = 0, moyenne = 0;
@@ -25,7 +25,8 @@ struct Balance {
     if (suitZero && stable && !zeroFait) tare();   // power-up: whatever is on the scale counts as zero
     if (suitZero && stable && fabsf(poids()) < .1f) { float e = moyenne - zero, m = .02f / cadence / g; zero += e > m ? m : e < -m ? -m : e; }   // thermal drift, 0.02 g/s at most
   }
-  bool presente(uint32_t t) const { return vu && t - tVu < MUETTE_MS; }
+  bool presente(uint32_t t) const { return vu && t - tVu < muette; }
+  void perd() { vu = false; }                 // link cut: absent at once
   float poids() const { return (moyenne - zero) * pas; }
   void tare() { tare(moyenne); }
   void tare(float z) { zero = z; zeroFait = true; }

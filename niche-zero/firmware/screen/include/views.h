@@ -47,16 +47,31 @@ inline void vuePesee(const Appli &a, uint32_t t, Liste &l) {
   lignes(l, 172, c, e);
 }
 
+inline void rangee(Liste &l, int y, bool ici, const char *nom, const char *val) {
+  uint16_t f = ici ? OMBRE : 0, c = ici ? BLANC : GRIS; if (ici) l.pave(28, y - 6, 184, 30, OMBRE);
+  l.texte(34, y, PETITE, c, nom, false, f); if (*val) l.texte(206, y, PETITE, c, val, true, f);
+}
+
 inline void vueMenu(const Appli &a, uint32_t t, Liste &l) {
-  static const char *const NOMS[NB_LIGNES] = {"Stop", "Weigh", "Scale", "Back"};
-  l.pave(28, 54 + a.ligne * 32, 184, 30, OMBRE);
-  for (int i = 0; i < NB_LIGNES; i++) {
-    const char *s = i == L_MODE ? a.r.auPoids ? "at the dose" : "by hand" : i == L_SUPPORT ? a.r.support ? "portafilter" : "cup" : i == L_BALANCE ? a.b.pas > 0 ? "calibrated" : "calibrate" : "";
-    bool ici = i == a.ligne; int y = 60 + i * 32; uint16_t f = ici ? OMBRE : 0;
-    l.texte(34, y, PETITE, ici ? BLANC : GRIS, NOMS[i], false, f); l.texte(206, y, PETITE, ici ? BLANC : GRIS, s, true, f);
+  static const char *const NOMS[NB_LIGNES] = {"Stop", "Weigh", "Scale", "Scale type", "Back"};
+  int haut = a.ligne > 3 ? a.ligne - 3 : 0;                                // four lines at a time
+  for (int i = haut; i < haut + 4; i++) {
+    const char *s = i == L_MODE ? a.r.auPoids ? "at the dose" : "by hand" : i == L_SUPPORT ? a.r.support ? "portafilter" : "cup" : i == L_BALANCE ? a.b.pas > 0 ? "calibrated" : "calibrate" : i == L_SOURCE ? a.x.actif ? "Bluetooth" : "wired" : "";
+    rangee(l, 60 + (i - haut) * 32, i == a.ligne, NOMS[i], s);
   }
   l.centre(24, PETITE, GRIS, "Menu");
   if (t - a.tMessage < 4000 && *a.message) l.centre(191, PETITE, AMBRE, a.message);
+}
+
+inline void vueRecherche(const Appli &a, uint32_t t, Liste &l) {
+  int n = a.liste.n + 2, haut = a.ligne > 3 ? a.ligne - 3 : 0;
+  for (int i = haut; i < n && i < haut + 4; i++) {
+    char s[23]; snprintf(s, sizeof s, "%s", i == 0 ? "Wired scale" : i == n - 1 ? "Back" : a.liste.t[i - 1].nom);
+    while (longueur(PETITE, s) > 170) s[strlen(s) - 1] = 0;
+    rangee(l, 60 + (i - haut) * 32, i == a.ligne, s, "");
+  }
+  l.centre(24, PETITE, GRIS, "Scale type");
+  bool mot = t - a.tMessage < 4000 && *a.message; l.centre(191, PETITE, mot ? AMBRE : GRIS, mot ? a.message : "Searching");
 }
 
 inline void vueBalance(const Appli &a, uint32_t t, Liste &l) {
@@ -71,5 +86,5 @@ inline void vueBalance(const Appli &a, uint32_t t, Liste &l) {
 
 inline void compose(const Appli &a, uint32_t t, Liste &l) {
   l.n = 0;
-  if (a.vue == Vue::PESEE) vuePesee(a, t, l); else if (a.vue == Vue::MENU) vueMenu(a, t, l); else vueBalance(a, t, l);
+  if (a.vue == Vue::PESEE) vuePesee(a, t, l); else if (a.vue == Vue::MENU) vueMenu(a, t, l); else if (a.vue == Vue::RECHERCHE) vueRecherche(a, t, l); else vueBalance(a, t, l);
 }

@@ -22,5 +22,9 @@ int main() {
   for (auto e : {EtatMoulin::DEMARRE, EtatMoulin::FREINE, EtatMoulin::PANNE_DEPART, EtatMoulin::PANNE_ARRET}) { a.m.etat = e; montre(a, t, e == EtatMoulin::PANNE_ARRET ? "still_on" : nullptr); } a.m.etat = EtatMoulin::ARRET;
   for (const char *m : {"Stopped by the toggle", "Stopped by the plug", "Plug lost: use the toggle", "55 s: stopped", "No coffee falls", "No more beans", "No scale: press to stop", "Weight lost: press to stop", "Plug not ready", "No plug", "Tare", "Calibrated", "Wait: not steady", "No weight seen", "No scale"}) for (Vue v : {Vue::PESEE, Vue::MENU, Vue::BALANCE}) { a.vue = v; if (v != Vue::PESEE && strlen(m) > 16) continue; a.dit(m, t); montre(a, t); }
   t += 5000; pese(0); a.r.support = 1; a.vue = Vue::MENU; for (a.ligne = 0; a.ligne < NB_LIGNES; a.ligne++) montre(a, t, a.ligne ? nullptr : "menu"); a.ligne = 0; a.r.auPoids = false; a.b.pas = 0; montre(a, t); a.r.auPoids = true; a.b.pas = .001f; a.r.support = 0;
-  a.vue = Vue::BALANCE; montre(a, t); a.etape = 1; montre(a, t, "calibrate"); puts("images: all inside the circle");
+  a.vue = Vue::BALANCE; montre(a, t); a.etape = 1; montre(a, t, "calibrate"); a.etape = 0;
+  a.vue = Vue::RECHERCHE; montre(a, t, "search_empty"); uint8_t mac[6] = {}; for (const char *n : {"BOOKOO_SC 123456", "LUNAR-1A2B3C", "TIMEMORE_Dot", "Decent Scale", "WWWWWWWWWWWWWWWWWWWWWW LUNAR", "LUNAR WWWWWWWWWWWWWWW", "FELICITA", "AKU MINI SCALE", "Skale"}) { mac[0]++; a.liste.ajoute(n, 0, mac); }
+  for (a.ligne = 0; a.ligne < a.liste.n + 2; a.ligne++) montre(a, t, a.ligne == 1 ? "search" : a.ligne == 6 ? "search_end" : nullptr); a.ligne = 0; a.x.actif = true; montre(a, t); a.vue = Vue::MENU; a.ligne = 4; montre(a, t, "menu_end"); a.dit("Not needed", t); montre(a, t);
+  a.vue = Vue::PESEE; for (const char *m : {"Weight lost: stopped", "Restarting"}) { a.dit(m, t); montre(a, t); }
+  puts("images: all inside the circle");
 }

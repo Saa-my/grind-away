@@ -1,10 +1,11 @@
-// Screen for the DF64 Gen 2: M5Stack Dial (ESP32-S3, round 240 x 240 display, knob), NAU7802 scale on its red port, smart plug over Wi-Fi.
+// Screen for the DF64 Gen 2: M5Stack Dial (ESP32-S3, round 240 x 240 display, knob), NAU7802 scale on its red port or a Bluetooth scale, smart plug over Wi-Fi.
 #include <M5Unified.h>
 #include <HTTPClient.h>
 #include <Preferences.h>
 #include <WiFi.h>
 #include <Wire.h>
 #include <esp_task_wdt.h>
+#include "bluetooth.h"
 #include "plug_settings.h"
 #include "views.h"
 
@@ -71,6 +72,10 @@ bool ouvreBalance() {
       && ecrit(0x00, 0x96);                 // continuous readings
 }
 void balance(uint32_t t) {
+  static bool radio = false;                // Bluetooth starts only if it is used: nothing changes with the wired scale
+  if (!radio && (a.x.actif || a.vue == Vue::RECHERCHE)) { radio = true; WiFi.setSleep(true); ble::lance(a.x); }      // Wi-Fi must sleep between beacons to share the antenna
+  if (radio) { xSemaphoreTake(verrou, portMAX_DELAY); ble::suit(a, t); xSemaphoreGive(verrou); }
+  if (a.x.actif) return;
   static bool ouverte = false; static uint32_t essai = 0, vu = 0;
   if (!ouverte) {
     if ((t - essai < 1500 && essai) || a.m.tourne()) return;
@@ -105,11 +110,12 @@ void setup() {
   auto c = M5.config(); M5.begin(c); M5.Display.setBrightness(0);
   pinMode(POUSSOIR, INPUT_PULLUP); pinMode(CODEUR_A, INPUT_PULLUP); pinMode(CODEUR_B, INPUT_PULLUP);
   memoire.begin("df64"); Reglages r; if (memoire.getBytes("r", &r, sizeof r) == sizeof r && r.version == Reglages::VERSION) a.r = r;
+  Externe x; if (memoire.getBytes("s", &x, sizeof x) == sizeof x && x.version == Externe::VERSION && x.p < Proto::NB && x.actif == (x.p != Proto::AUCUN)) a.x = x;
   a.charge();
   verrou = xSemaphoreCreateMutex();
   code = digitalRead(CODEUR_A) << 1 | digitalRead(CODEUR_B);
   attachInterrupt(CODEUR_A, surCodeur, CHANGE); attachInterrupt(CODEUR_B, surCodeur, CHANGE);
-  WiFi.persistent(false); WiFi.mode(WIFI_STA); WiFi.setSleep(false); WiFi.setAutoReconnect(true); WiFi.begin(PLUG_WIFI, PLUG_PASSWORD);
+  WiFi.persistent(false); WiFi.mode(WIFI_STA); WiFi.setSleep(a.x.actif); WiFi.setAutoReconnect(true); WiFi.begin(PLUG_WIFI, PLUG_PASSWORD);
   esp_task_wdt_config_t w = {.timeout_ms = 5000, .idle_core_mask = 0, .trigger_panic = true}; esp_task_wdt_reconfigure(&w); esp_task_wdt_add(nullptr);
   xTaskCreatePinnedToCore(tachePrise, "plug", 8192, nullptr, 5, nullptr, 0);
 }
@@ -122,9 +128,12 @@ void loop() {
     xSemaphoreTake(verrou, portMAX_DELAY); t = millis();          // read again: the plug task may have written a later time
     a.pousse(bas, t); if (n) a.molette(n, t);
     a.m.pas(t); a.pas(t);
-    bool garde = a.aEnregistrer && !a.m.tourne() && t - tMemoire > 3000; Reglages r = a.r; if (garde) a.aEnregistrer = false;
+    bool fin = a.redemarre && !a.m.tourne() && t - a.tMessage > 800, garde = a.aEnregistrer && !a.m.tourne() && (fin || t - tMemoire > 3000);
+    Reglages r = a.r; Externe x = fin ? a.choix : a.x; if (garde) a.aEnregistrer = false;
     xSemaphoreGive(verrou);
     if (garde) { tMemoire = t; memoire.putBytes("r", &r, sizeof r); }
+    if (fin || (garde && x.actif)) memoire.putBytes("s", &x, sizeof x);
+    if (fin) ESP.restart();
   }
   if (t - tImage >= 50) { tImage = t; affiche(millis()); }
   delay(1);
