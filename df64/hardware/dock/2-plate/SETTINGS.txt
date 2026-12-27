@@ -1,0 +1,42 @@
+2-plate
+=======
+
+Weighing plate. It carries the cup and the two rods.
+Order it when the three dock gauges fit, and when you have measured the load cell you
+received.
+Estimated from the volume: $2.90 without shipping or taxes. Nobody asked for a price.
+
+
+ORDER ON JLC3DP
+---------------
+
+Site: https://jlc3dp.com/3d-printing-quote
+Send plate.stl and open "Edit Specifications".
+
+Size to check     : about 8.2 x 12.4 x 2.5 cm
+3D Technology     : SLA(Resin)
+Material          : 9600 Resin
+Color             : White
+Surface Finish    : Yes, then Sanding and General Sanding
+Thread            : No
+Package Box       : With JLC3DP Logo, or Blank Box
+Qty               : 1
+Product Desc      : Enclosure、Block、Plate、Cylinder、Category then Plastic Base -HS Code 392690
+
+Remark to paste, on one line:
+Please keep all holes open.
+
+
+CHECKED ON THE 3D MODEL
+-----------------------
+
+- Volume: 36.8 cm³. One closed solid.
+- Gap to the cover: 0.8 mm.
+
+
+WHEN IT ARRIVES
+---------------
+
+- Clean the two sleeves with an 8 mm drill bit, by hand.
+- The resin bends at about 59 °C and dislikes sunlight. Keep it out of the dishwasher. It
+  breaks more easily than nylon, so tighten the screws gently.

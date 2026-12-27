@@ -1,0 +1,47 @@
+1-shell
+=======
+
+Shell that holds the M5Stack Dial and clamps on the chute.
+Order it when the two screen gauges fit, when a photo shows no live part of the ionizer at
+the sides of the chute (check A3), and when you have the M5Stack Dial and its two plugs in
+your hands.
+Estimated from the volume: $6.70 without shipping or taxes. Nobody asked for a price.
+
+
+ORDER ON JLC3DP
+---------------
+
+Site: https://jlc3dp.com/3d-printing-quote
+Send shell.stl and open "Edit Specifications".
+
+Size to check     : about 5.2 x 5.2 x 8.3 cm
+3D Technology     : SLA(Resin)
+Material          : JLC Black Resin
+Color             : Black
+Surface Finish    : Yes, then Sanding and General Sanding
+Thread            : No
+Package Box       : With JLC3DP Logo, or Blank Box
+Qty               : 1
+Product Desc      : Enclosure、Block、Plate、Cylinder、Category then Plastic Base -HS Code 392690
+
+Remark to paste, on one line:
+Please keep all holes open. Visible part: please avoid marks on the outside.
+
+
+CHECKED ON THE 3D MODEL
+-----------------------
+
+- Volume: 37.3 cm³. One closed solid.
+- Gap to the adjustment ring: 4.4 mm. Gap to the body: 0.6 mm.
+
+
+WHEN IT ARRIVES
+---------------
+
+- Glue 2 M3 brass inserts, 4.0 mm outer diameter and 3 mm long, under the round housing.
+- Glue 1 M3 brass insert, 4.0 mm outer diameter and 4 mm long, in the boss of the clamp.
+- Try each insert dry. Then glue it with epoxy, level with the surface. Never use a hot
+  iron, because the resin can crack. Keep the glue out of the thread. Let it harden before
+  you put a screw in.
+- The resin bends between 54 and 65 °C and dislikes sunlight. It breaks more easily than
+  nylon, so tighten the screws gently.

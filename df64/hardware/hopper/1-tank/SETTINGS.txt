@@ -1,0 +1,47 @@
+1-tank
+======
+
+Clear tank for the beans.
+Order it when the collar gauge fits, and when you have measured how deep the first turning
+part is.
+Estimated from the volume: $12.10 without shipping or taxes. Nobody asked for a price.
+
+
+ORDER ON JLC3DP
+---------------
+
+Site: https://jlc3dp.com/3d-printing-quote
+Send tank.stl and open "Edit Specifications".
+
+Size to check     : about 14.5 x 10.5 x 8.2 cm
+3D Technology     : SLA(Resin)
+Material          : 8001 Resin
+Color             : Transparent
+Surface Finish    : Yes, then Oil Spraying (it includes sanding)
+Thread            : No
+Package Box       : With JLC3DP Logo, or Blank Box
+Qty               : 1
+Product Desc      : Enclosure、Block、Plate、Cylinder、Category then Plastic Base -HS Code 392690
+
+Remark to paste, on one line:
+Transparent part, both inside and outside are visible. Please sand and oil spray both sides. Keep the 4 blind holes free of varnish.
+
+
+CHECKED ON THE 3D MODEL
+-----------------------
+
+- Volume: 71.3 cm³. One closed solid.
+- Small bubbles are possible. JLC3DP does not promise perfect clarity.
+
+
+WHEN IT ARRIVES
+---------------
+
+- Clean the 4 holes by hand with a 4.2 mm drill bit.
+- Glue 4 M3 brass inserts, 4.0 mm outer diameter and 5 mm long.
+- Try each insert dry. Then glue it with epoxy, level with the surface. Never use a hot
+  iron, because the resin can crack. Keep the glue out of the thread. Let it harden before
+  you put a screw in.
+- The resin bends at about 53 °C and dislikes sunlight. Keep it out of the dishwasher.
+- No food safety certificate was found for this material. Ask for a written one before
+  coffee touches it.

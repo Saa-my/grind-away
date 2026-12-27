@@ -1,0 +1,41 @@
+2-pad
+=====
+
+Small pad between the clamp screw and the chute.
+Order it when the two screen gauges fit, when a photo shows no live part of the ionizer at
+the sides of the chute (check A3), and when you have the M5Stack Dial and its two plugs in
+your hands.
+Estimated from the volume: $0.30 without shipping or taxes. Nobody asked for a price.
+
+
+ORDER ON JLC3DP
+---------------
+
+Site: https://jlc3dp.com/3d-printing-quote
+Send pad.stl and open "Edit Specifications".
+
+Size to check     : about 0.7 x 0.7 x 0.2 cm
+3D Technology     : SLS(Nylon)
+Material          : 3201PA-F Nylon
+Color             : Grayish Black
+Surface Finish    : No (grey black is the colour of the material)
+Thread            : No
+Package Box       : With JLC3DP Logo, or Blank Box
+Qty               : 1
+Product Desc      : Connectors、Brackets、fasteners Category then Plastic Bracket -HS Code 392690
+
+Remark to paste, on one line:
+Very small part, please do not lose it.
+
+
+CHECKED ON THE 3D MODEL
+-----------------------
+
+- Volume: 0.1 cm³. One closed solid.
+- Nylon, so that the screw does not mark the chute.
+
+
+WHEN IT ARRIVES
+---------------
+
+- Glue it on the tip of the M3x8 grub screw.

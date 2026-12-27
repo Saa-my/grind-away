@@ -1,0 +1,39 @@
+0-portafilter-gauge
+===================
+
+Flat fork that checks the ears of your portafilter.
+Order it first, together with the other gauges.
+Estimated from the volume: $0.30 without shipping or taxes. Nobody asked for a price.
+
+
+ORDER ON JLC3DP
+---------------
+
+Site: https://jlc3dp.com/3d-printing-quote
+Send portafilter-gauge.stl and open "Edit Specifications".
+
+Size to check     : about 6.3 x 7.8 x 0.3 cm
+3D Technology     : SLA(Resin)
+Material          : 9600 Resin
+Color             : White
+Surface Finish    : Yes, then Sanding and General Sanding
+Thread            : No
+Package Box       : With JLC3DP Logo, or Blank Box
+Qty               : 1
+Product Desc      : Connectors、Brackets、fasteners Category then Plastic Bracket -HS Code 392690
+
+Remark to paste, on one line:
+No special requirement.
+
+
+CHECKED ON THE 3D MODEL
+-----------------------
+
+- Volume: 4.0 cm³. One closed solid.
+- Drawn for a 58 mm portafilter. Its size comes from shop pages.
+
+
+WHEN IT ARRIVES
+---------------
+
+- Slide your portafilter in. Both ears must rest on the gauge.

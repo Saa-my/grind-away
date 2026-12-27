@@ -1,0 +1,41 @@
+3-cap
+=====
+
+Cap of the filler neck.
+Order it when the collar gauge fits, and when you have measured how deep the first turning
+part is.
+Estimated from the volume: $0.70 without shipping or taxes. Nobody asked for a price.
+
+
+ORDER ON JLC3DP
+---------------
+
+Site: https://jlc3dp.com/3d-printing-quote
+Send cap.stl and open "Edit Specifications".
+
+Size to check     : about 4.8 x 4.8 x 1.3 cm
+3D Technology     : SLA(Resin)
+Material          : 9600 Resin
+Color             : White
+Surface Finish    : Yes, then Sanding and General Sanding
+Thread            : No
+Package Box       : With JLC3DP Logo, or Blank Box
+Qty               : 1
+Product Desc      : Enclosure、Block、Plate、Cylinder、Category then Plastic Base -HS Code 392690
+
+Remark to paste, on one line:
+Visible part: please avoid marks on the top face.
+
+
+CHECKED ON THE 3D MODEL
+-----------------------
+
+- Volume: 8.9 cm³. One closed solid.
+
+
+WHEN IT ARRIVES
+---------------
+
+- It must go in by hand. Sand it if it rubs.
+- No food safety certificate was found for this material. Ask for a written one before
+  coffee touches it.
