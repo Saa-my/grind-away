@@ -1,0 +1,44 @@
+4-upright
+=========
+
+Column that holds the fork.
+Order it when the column gauge fits and you have measured the space under the spout.
+Estimated price: $3.00 without shipping or taxes.
+
+
+ORDER ON JLC3DP
+---------------
+
+Site: https://jlc3dp.com/3d-printing-quote
+Send 4-upright.stl and open "Edit Specifications".
+
+Size to check     : about 5.5 x 4.0 x 2.0 cm
+3D Technology     : SLA(Resin)
+Material          : 9600 Resin
+Color             : White
+Surface Finish    : Yes, then Sanding and General Sanding
+Thread            : No
+Package Box       : With JLC3DP Logo, or Blank Box
+Qty               : 1
+Product Desc      : Connectors、Brackets、fasteners Category then Plastic Bracket -HS Code 392690
+
+Remark to paste, on one line:
+Please keep all holes open.
+
+
+CHECKED ON THE 3D MODEL
+-----------------------
+
+- Thinnest wall: 2.6 mm.
+
+
+WHEN IT ARRIVES
+---------------
+
+- Glue 2 short M5 brass inserts (7.1 mm diameter, 5.8 mm long) in the underside, and 4 more
+  in the front face. They give two heights for the fork.
+- Try each insert dry. Then glue it with epoxy, level with the surface. Never use a hot
+  iron, because the resin can crack. Keep the glue out of the thread. Let it harden before
+  you put a screw in.
+- The resin bends at about 59 °C and dislikes sunlight. Keep it out of the dishwasher. It
+  breaks more easily than nylon, so tighten the screws gently.

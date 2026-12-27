@@ -1,0 +1,41 @@
+9-riser-15
+==========
+
+Optional 15 mm riser that goes under the ring.
+Order it when the column gauge fits and you have measured the space under the spout.
+Estimated price: $2.90 without shipping or taxes.
+
+
+ORDER ON JLC3DP
+---------------
+
+Site: https://jlc3dp.com/3d-printing-quote
+Send 9-riser-15.stl and open "Edit Specifications".
+
+Size to check     : about 8.0 x 8.0 x 1.7 cm
+3D Technology     : SLA(Resin)
+Material          : 9600 Resin
+Color             : White
+Surface Finish    : Yes, then Sanding and General Sanding
+Thread            : No
+Package Box       : With JLC3DP Logo, or Blank Box
+Qty               : 1
+Product Desc      : Enclosure、Block、Plate、Cylinder、Category then others, and type: Plastic Spacer
+
+Remark to paste, on one line:
+No special requirement.
+
+
+CHECKED ON THE 3D MODEL
+-----------------------
+
+- Thickness: 4.6 mm or more.
+
+
+WHEN IT ARRIVES
+---------------
+
+- Check that it fits into the ring (8).
+- Tray: 500 g at most, ring and riser included.
+- The resin bends at about 59 °C and dislikes sunlight. Keep it out of the dishwasher. It
+  breaks more easily than nylon, so tighten the screws gently.

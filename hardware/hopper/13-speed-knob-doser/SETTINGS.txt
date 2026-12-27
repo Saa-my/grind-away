@@ -1,0 +1,43 @@
+13-speed-knob-doser
+===================
+
+Speed knob of the doser.
+DO NOT ORDER YET. The nylon is expensive and the choice of material is not final. Measure
+the motor, the battery and the encoder first.
+Estimated price: $1.60 without shipping or taxes.
+
+
+ORDER ON JLC3DP
+---------------
+
+Site: https://jlc3dp.com/3d-printing-quote
+Send 13-speed-knob-doser.stl and open "Edit Specifications".
+
+Size to check     : about 2.2 x 2.2 x 1.3 cm
+3D Technology     : MJF(Nylon)
+Material          : PA12-HP Nylon
+Color             : Black
+Surface Finish    : Yes, then Dyeing and Dyed Black
+Thread            : No
+Package Box       : With JLC3DP Logo, or Blank Box
+Qty               : 1
+Product Desc      : Irregular shape Category then Plastic Knob -HS Code 392690
+
+Remark to paste, on one line:
+Please keep all holes open and remove all powder from inside.
+
+
+CHECKED ON THE 3D MODEL
+-----------------------
+
+- About 1 mm thick in places, the minimum of the material. JLC3DP may ask a question when it
+  reviews the file.
+- Shaft hole: 6.2 mm for a 6 mm shaft. With an error of 0.3 mm it can be too tight or too
+  loose.
+
+
+WHEN IT ARRIVES
+---------------
+
+- Push it onto the encoder shaft, flat against flat. If it is too tight, clean the hole by
+  hand.

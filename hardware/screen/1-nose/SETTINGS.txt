@@ -1,0 +1,43 @@
+1-nose
+======
+
+Visible shell that holds the glass, the screen and the knob.
+Order it when the base gauge fits, and when you have measured the screen and the encoder you
+received.
+Estimated price: $4.40 without shipping or taxes.
+
+
+ORDER ON JLC3DP
+---------------
+
+Site: https://jlc3dp.com/3d-printing-quote
+Send 1-nose.stl and open "Edit Specifications".
+
+Size to check     : about 11.8 x 5.1 x 4.6 cm
+3D Technology     : SLS(Nylon)
+Material          : 3201PA-F Nylon
+Color             : Grayish Black
+Surface Finish    : No (grey black is the colour of the material)
+Thread            : No
+Package Box       : With JLC3DP Logo, or Blank Box
+Qty               : 1
+Product Desc      : Enclosure、Block、Plate、Cylinder、Category then Plastic Enclosure -HS Code 392690
+
+Remark to paste, on one line:
+Please keep all holes open. Visible part: please avoid marks on the front face.
+
+
+CHECKED ON THE 3D MODEL
+-----------------------
+
+- Thinnest wall: 1.2 mm, on the hook. The minimum is 1 mm and the advice for this size is 2
+  mm. JLC3DP may ask a question when it reviews the file.
+- Nylon, because self-tapping screws go straight into it. They would crack a resin.
+
+
+WHEN IT ARRIVES
+---------------
+
+- Check that the glass (4) goes into its recess before you glue it.
+- Drive the 4 screws of the mounting plate and the 4 screws of the cover by hand, without
+  force.

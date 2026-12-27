@@ -1,0 +1,42 @@
+10-front-plug-doser
+===================
+
+Front plug that holds the auger.
+DO NOT ORDER YET. The nylon is expensive and the choice of material is not final. Measure
+the motor, the battery and the encoder first.
+Estimated price: $1.60 without shipping or taxes.
+
+
+ORDER ON JLC3DP
+---------------
+
+Site: https://jlc3dp.com/3d-printing-quote
+Send 10-front-plug-doser.stl and open "Edit Specifications".
+
+Size to check     : about 3.0 x 5.1 x 1.4 cm
+3D Technology     : MJF(Nylon)
+Material          : PA12-HP Nylon
+Color             : Black
+Surface Finish    : Yes, then Dyeing and Dyed Black
+Thread            : No
+Package Box       : With JLC3DP Logo, or Blank Box
+Qty               : 1
+Product Desc      : Enclosure、Block、Plate、Cylinder、Category then others, and type: Plastic end plug
+
+Remark to paste, on one line:
+Please keep all holes open and remove all powder from inside.
+
+
+CHECKED ON THE 3D MODEL
+-----------------------
+
+- Thickness: 3 mm.
+- Clearance in the channel: 0.2 mm on each side, the smallest advised value.
+
+
+WHEN IT ARRIVES
+---------------
+
+- It takes 2 M3×10 screws. If it does not go in, sand its edge.
+- No food safety certificate was found for this material. Ask for a written one before
+  coffee touches it.

@@ -1,0 +1,42 @@
+6-plate-54
+==========
+
+Plate for a 54 mm portafilter. You need one plate only, the one that fits your portafilter.
+Order it when the column gauge fits and you have measured the space under the spout.
+Estimated price: $5.80 without shipping or taxes.
+
+
+ORDER ON JLC3DP
+---------------
+
+Site: https://jlc3dp.com/3d-printing-quote
+Send 6-plate-54.stl and open "Edit Specifications".
+
+Size to check     : about 7.0 x 9.2 x 1.2 cm
+3D Technology     : SLS(Nylon)
+Material          : 3201PA-F Nylon
+Color             : Grayish Black
+Surface Finish    : No (grey black is the colour of the material)
+Thread            : No
+Package Box       : With JLC3DP Logo, or Blank Box
+Qty               : 1
+Product Desc      : Connectors、Brackets、fasteners Category then Plastic Bracket -HS Code 392690
+
+Remark to paste, on one line:
+No special requirement.
+
+
+CHECKED ON THE 3D MODEL
+-----------------------
+
+- Nylon, because the portafilter arrives hot and the resin bends at about 59 °C.
+- Clearance in the fork: about 0.55 mm on each side. JLC3DP advises 0.6 mm for nylon, so you
+  may have to sand it.
+- Thinnest wall: 3.5 mm.
+
+
+WHEN IT ARRIVES
+---------------
+
+- Try the portafilter in the plate, and then the plate in the fork. Sand the plate if it
+  rubs.

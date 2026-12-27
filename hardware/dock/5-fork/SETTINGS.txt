@@ -1,0 +1,49 @@
+5-fork
+======
+
+Fork that receives the portafilter plate.
+Order it when the column gauge fits and you have measured the space under the spout.
+Estimated price: $3.20 without shipping or taxes.
+
+
+ORDER ON JLC3DP
+---------------
+
+Site: https://jlc3dp.com/3d-printing-quote
+Send 5-fork.stl and open "Edit Specifications".
+
+Size to check     : about 7.7 x 10.5 x 4.5 cm
+3D Technology     : SLA(Resin)
+Material          : 9600 Resin
+Color             : White
+Surface Finish    : Yes, then Sanding and General Sanding
+Thread            : No
+Package Box       : With JLC3DP Logo, or Blank Box
+Qty               : 1
+Product Desc      : Connectors、Brackets、fasteners Category then Plastic Bracket -HS Code 392690
+
+Remark to paste, on one line:
+Please keep all holes open.
+
+
+CHECKED ON THE 3D MODEL
+-----------------------
+
+- Thinnest wall: 3.0 mm.
+- Calculated stress in the tab: 3 to 4.5 MPa with an 800 g portafilter, if its weight sits
+  10 to 13 cm from the tab. Corners and holes are not counted and they raise the stress.
+  Nothing was tested. Never tamp coffee on it.
+
+
+WHEN IT ARRIVES
+---------------
+
+- Glue 1 short M4 brass insert (6.3 mm diameter, 4 mm long) in the side hole, for the thumb
+  screw.
+- Try each insert dry. Then glue it with epoxy, level with the surface. Never use a hot
+  iron, because the resin can crack. Keep the glue out of the thread. Let it harden before
+  you put a screw in.
+- Before the first use, take the fork off the scale and hold it above a table. Put about 2
+  kg on it for one minute. Look for a crack.
+- The resin bends at about 59 °C and dislikes sunlight. Keep it out of the dishwasher. It
+  breaks more easily than nylon, so tighten the screws gently.

@@ -1,0 +1,50 @@
+5-neck-simple
+=============
+
+Neck under the bowl, with the slot of the gate. Simple hopper.
+Order it when the top gauge fits.
+Estimated price: $11.10 without shipping or taxes.
+
+
+ORDER ON JLC3DP
+---------------
+
+Site: https://jlc3dp.com/3d-printing-quote
+Send 5-neck-simple.stl and open "Edit Specifications".
+
+Size to check     : about 13.8 x 7.3 x 5.4 cm
+3D Technology     : SLA(Resin)
+Material          : 9600 Resin
+Color             : White
+Surface Finish    : Yes, then Sanding and General Sanding
+Thread            : No
+Package Box       : With JLC3DP Logo, or Blank Box
+Qty               : 1
+Product Desc      : Enclosure、Block、Plate、Cylinder、Category then others, and type: Plastic collar for coffee bean hopper
+
+Remark to paste, on one line:
+The thin horizontal slot must stay open. Hollow part: please remove all resin from inside. Please keep all holes open.
+
+
+CHECKED ON THE 3D MODEL
+-----------------------
+
+- The part is hollow to cost less. Thinnest wall: 1.5 mm. JLC3DP may ask a question when it
+  reviews the file.
+- Slot of the gate: 0.5 mm of clearance on each face.
+
+
+WHEN IT ARRIVES
+---------------
+
+- Glue 1 M4 brass insert (6.3 mm outer diameter, 8.1 mm long) in the 6.6 mm side hole.
+- Glue 1 M3 brass insert (4.0 mm diameter, 5 mm long) in the hole underneath, for the M3×12
+  stop screw.
+- Try each insert dry. Then glue it with epoxy, level with the surface. Never use a hot
+  iron, because the resin can crack. Keep the glue out of the thread. Let it harden before
+  you put a screw in.
+- Slide the gate (6) in. If it rubs, sand the gate and leave the slot alone.
+- The resin bends at about 59 °C and dislikes sunlight. Keep it out of the dishwasher. It
+  breaks more easily than nylon, so tighten the screws gently.
+- No food safety certificate was found for this material. Ask for a written one before
+  coffee touches it.

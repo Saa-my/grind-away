@@ -1,0 +1,50 @@
+3-carrier
+=========
+
+Carrier that sits on the weighing bar. It holds the tray and the upright.
+Order it when the column gauge fits and you have measured the space under the spout. Check
+the weighing bar too: holes at 5 and 20 mm from each end, M5 on the cable side, M4 on the
+other side, 12.7 mm square section.
+Estimated price: $5.70 without shipping or taxes.
+
+
+ORDER ON JLC3DP
+---------------
+
+Site: https://jlc3dp.com/3d-printing-quote
+Send 3-carrier.stl and open "Edit Specifications".
+
+Size to check     : about 5.4 x 10.0 x 5.2 cm
+3D Technology     : SLA(Resin)
+Material          : 9600 Resin
+Color             : White
+Surface Finish    : Yes, then Sanding and General Sanding
+Thread            : No
+Package Box       : With JLC3DP Logo, or Blank Box
+Qty               : 1
+Product Desc      : Connectors、Brackets、fasteners Category then Plastic Bracket -HS Code 392690
+
+Remark to paste, on one line:
+Please keep all holes open.
+
+
+CHECKED ON THE 3D MODEL
+-----------------------
+
+- Thinnest wall: 1.4 mm.
+- The part is solid on purpose, so that it stays stiff.
+
+
+WHEN IT ARRIVES
+---------------
+
+- Glue 2 short M3 brass inserts (4.6 mm diameter, 3 mm long) in the front face, for the
+  tray.
+- Glue 4 short M4 brass inserts (6.3 mm diameter, 4 mm long) in the holes of the stops.
+- Try each insert dry. Then glue it with epoxy, level with the surface. Never use a hot
+  iron, because the resin can crack. Keep the glue out of the thread. Let it harden before
+  you put a screw in.
+- Check that no insert sticks out behind the front face. It would touch the housing and
+  spoil the weight.
+- The resin bends at about 59 °C and dislikes sunlight. Keep it out of the dishwasher. It
+  breaks more easily than nylon, so tighten the screws gently.

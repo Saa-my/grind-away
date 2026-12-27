@@ -1,0 +1,45 @@
+2-lid
+=====
+
+Lid. For both hoppers.
+Order it when the top gauge fits.
+Estimated price: $5.20 without shipping or taxes.
+
+
+ORDER ON JLC3DP
+---------------
+
+Site: https://jlc3dp.com/3d-printing-quote
+Send 2-lid.stl and open "Edit Specifications".
+
+Size to check     : about 15.8 x 11.0 x 1.0 cm
+3D Technology     : SLA(Resin)
+Material          : 9600 Resin
+Color             : White
+Surface Finish    : Yes, then Sanding and General Sanding
+Thread            : No
+Package Box       : With JLC3DP Logo, or Blank Box
+Qty               : 1
+Product Desc      : Enclosure、Block、Plate、Cylinder、Category then others, and type: Plastic lid for coffee bean hopper
+
+Remark to paste, on one line:
+Please keep the large top face flat.
+
+
+CHECKED ON THE 3D MODEL
+-----------------------
+
+- Skirt: 1.9 mm. The advice for this size is 2 mm. JLC3DP may ask a question when it reviews
+  the file.
+- The large flat face can arrive slightly bent.
+- Clearance with the bowl: 0.5 mm on each side.
+
+
+WHEN IT ARRIVES
+---------------
+
+- Check that it goes on and comes off without force.
+- The resin bends at about 59 °C and dislikes sunlight. Keep it out of the dishwasher. It
+  breaks more easily than nylon, so tighten the screws gently.
+- No food safety certificate was found for this material. Ask for a written one before
+  coffee touches it.

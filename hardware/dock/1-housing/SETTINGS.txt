@@ -1,0 +1,54 @@
+1-housing
+=========
+
+Fixed housing, clamped on the column. It holds the weighing bar and the module.
+Order it when the column gauge fits and you have measured the space under the spout. Check
+the weighing bar too: holes at 5 and 20 mm from each end, M5 on the cable side, M4 on the
+other side, 12.7 mm square section.
+Estimated price: $6.70 without shipping or taxes.
+
+
+ORDER ON JLC3DP
+---------------
+
+Site: https://jlc3dp.com/3d-printing-quote
+Send 1-housing.stl and open "Edit Specifications".
+
+Size to check     : about 7.5 x 10.0 x 4.2 cm
+3D Technology     : SLA(Resin)
+Material          : 9600 Resin
+Color             : White
+Surface Finish    : Yes, then Sanding and General Sanding
+Thread            : No
+Package Box       : With JLC3DP Logo, or Blank Box
+Qty               : 1
+Product Desc      : Enclosure、Block、Plate、Cylinder、Category then Plastic Base -HS Code 392690
+
+Remark to paste, on one line:
+Please keep all holes open.
+
+
+CHECKED ON THE 3D MODEL
+-----------------------
+
+- Thinnest wall: 0.95 mm, on a small area of the bar support. The grooves leave 1.0 mm. The
+  minimum is 0.8 mm and the advice for this size is 1.5 mm. JLC3DP may ask a question when
+  it reviews the file.
+- The part is solid on purpose. A hollow one would bend and spoil the weight.
+
+
+WHEN IT ARRIVES
+---------------
+
+- Glue 4 short M3 brass inserts (4.6 mm diameter, 3 mm long) in the cover holes.
+- Glue 2 short M5 brass inserts (7.1 mm diameter, 5.8 mm long) in the clamp arm.
+- Try each insert dry. Then glue it with epoxy, level with the surface. Never use a hot
+  iron, because the resin can crack. Keep the glue out of the thread. Let it harden before
+  you put a screw in.
+- Tighten the two M5 clamp screws a little at a time, one after the other. Stop as soon as
+  the dock no longer moves. Too much force breaks the arm. We did not calculate the clamping
+  force.
+- Check the clamp again after a few days. Resin under load can relax, and this clamp keeps
+  the dock from tipping.
+- The resin bends at about 59 °C and dislikes sunlight. Keep it out of the dishwasher. It
+  breaks more easily than nylon, so tighten the screws gently.

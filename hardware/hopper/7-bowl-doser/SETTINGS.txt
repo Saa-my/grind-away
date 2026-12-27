@@ -1,0 +1,46 @@
+7-bowl-doser
+============
+
+Clear bowl of the doser hopper.
+Order it last, after you have tested the doser with a few beans.
+Estimated price: $13.30 without shipping or taxes.
+
+
+ORDER ON JLC3DP
+---------------
+
+Site: https://jlc3dp.com/3d-printing-quote
+Send 7-bowl-doser.stl and open "Edit Specifications".
+
+Size to check     : about 15.5 x 10.7 x 5.6 cm
+3D Technology     : SLA(Resin)
+Material          : 8001 Resin
+Color             : Transparent
+Surface Finish    : Yes, then Oil Spraying (it includes sanding)
+Thread            : No
+Package Box       : With JLC3DP Logo, or Blank Box
+Qty               : 1
+Product Desc      : Enclosure、Block、Plate、Cylinder、Category then others, and type: Transparent plastic container for coffee beans
+
+Remark to paste, on one line:
+Transparent part, both inside and outside are visible. Please sand and oil spray both sides. Keep the 4 blind holes (4.2 mm) free of varnish.
+
+
+CHECKED ON THE 3D MODEL
+-----------------------
+
+- Walls: 2.4 mm. Around the 4 screw holes: 1.3 mm in places, when JLC3DP advises 1.5 to 2
+  mm. JLC3DP may ask a question when it reviews the file.
+- Small bubbles are possible. JLC3DP does not promise perfect clarity.
+- Clearance with the module: 0.4 mm on each side.
+
+
+WHEN IT ARRIVES
+---------------
+
+- Clean the 4 holes by hand with a 4.2 mm drill bit. The varnish makes them smaller.
+- Glue 4 M3 brass inserts, 4.0 mm outer diameter and 5 mm long, with epoxy. Try them dry
+  first. Never use a hot iron, because the resin can crack.
+- The resin bends at about 53 °C and dislikes sunlight. Keep it out of the dishwasher.
+- No food safety certificate was found for this material. Ask for a written one before
+  coffee touches it.

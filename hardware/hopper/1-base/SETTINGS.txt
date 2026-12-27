@@ -1,0 +1,45 @@
+1-base
+======
+
+Base screwed to the grinder. For both hoppers.
+Order it when the top gauge fits.
+Estimated price: $8.40 without shipping or taxes.
+
+
+ORDER ON JLC3DP
+---------------
+
+Site: https://jlc3dp.com/3d-printing-quote
+Send 1-base.stl and open "Edit Specifications".
+
+Size to check     : about 15.2 x 7.6 x 3.0 cm
+3D Technology     : SLA(Resin)
+Material          : 9600 Resin
+Color             : White
+Surface Finish    : Yes, then Sanding and General Sanding
+Thread            : No
+Package Box       : With JLC3DP Logo, or Blank Box
+Qty               : 1
+Product Desc      : Enclosure、Block、Plate、Cylinder、Category then Plastic Base -HS Code 392690
+
+Remark to paste, on one line:
+Please keep all holes open. Hollow part, open at the bottom: please remove all resin from inside.
+
+
+CHECKED ON THE 3D MODEL
+-----------------------
+
+- The part is hollow underneath to cost less.
+- Tube: 2.3 mm at its thinnest.
+- Clearance with the top of the hopper: 0.3 mm on each side.
+
+
+WHEN IT ARRIVES
+---------------
+
+- It takes the 2 original M2.5 screws, tightened gently.
+- Check that the neck (5) goes down and then slides 5 mm. If not, sand its sides.
+- The resin bends at about 59 °C and dislikes sunlight. Keep it out of the dishwasher. It
+  breaks more easily than nylon, so tighten the screws gently.
+- No food safety certificate was found for this material. Ask for a written one before
+  coffee touches it.

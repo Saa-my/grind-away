@@ -1,0 +1,14 @@
+5-aluminium-knob
+================
+
+Knob, 19 mm in diameter.
+DO NOT ORDER IT FROM JLC3DP. We did not ask for a price.
+
+
+HOW TO GET IT
+-------------
+
+- Turned aluminium, matt black anodised, from a machine shop.
+- File to send: 5-aluminium-knob.step.
+- Order it when you have the encoder and have measured its shaft.
+- When you fit it, leave at least 0.65 mm of free travel for the press.

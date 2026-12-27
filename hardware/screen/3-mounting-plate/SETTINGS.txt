@@ -1,0 +1,43 @@
+3-mounting-plate
+================
+
+Inner support of the screen and the knob.
+Order it when the base gauge fits, and when you have measured the screen and the encoder you
+received.
+Estimated price: $1.10 without shipping or taxes.
+
+
+ORDER ON JLC3DP
+---------------
+
+Site: https://jlc3dp.com/3d-printing-quote
+Send 3-mounting-plate.stl and open "Edit Specifications".
+
+Size to check     : about 9.5 x 3.0 x 0.5 cm
+3D Technology     : SLA(Resin)
+Material          : JLC Black Resin
+Color             : Black
+Surface Finish    : Yes, then Sanding and General Sanding
+Thread            : No
+Package Box       : With JLC3DP Logo, or Blank Box
+Qty               : 1
+Product Desc      : Connectors、Brackets、fasteners Category then Plastic Bracket -HS Code 392690
+
+Remark to paste, on one line:
+Please keep all holes open.
+
+
+CHECKED ON THE 3D MODEL
+-----------------------
+
+- Thinnest wall: 1.1 mm.
+- Black resin, because white would show behind the smoked glass.
+
+
+WHEN IT ARRIVES
+---------------
+
+- Clean the 4 screen holes by hand with a 2.2 mm drill bit if an M2 screw does not pass.
+- Lay the screen on it without screws. It must lie flat without force.
+- The resin bends between 54 and 65 °C and dislikes sunlight. It breaks more easily than
+  nylon, so tighten the screws gently.

@@ -1,0 +1,43 @@
+11-cradle-doser
+===============
+
+Battery support. It also holds the motor in place.
+DO NOT ORDER YET. The nylon is expensive and the choice of material is not final. Measure
+the motor, the battery and the encoder first.
+Estimated price: $1.20 without shipping or taxes.
+
+
+ORDER ON JLC3DP
+---------------
+
+Site: https://jlc3dp.com/3d-printing-quote
+Send 11-cradle-doser.stl and open "Edit Specifications".
+
+Size to check     : about 3.9 x 3.4 x 1.4 cm
+3D Technology     : MJF(Nylon)
+Material          : PA12-HP Nylon
+Color             : Black
+Surface Finish    : Yes, then Dyeing and Dyed Black
+Thread            : No
+Package Box       : With JLC3DP Logo, or Blank Box
+Qty               : 1
+Product Desc      : Connectors、Brackets、fasteners Category then Plastic Bracket -HS Code 392690
+
+Remark to paste, on one line:
+Please remove all sharp edges: this part holds a battery.
+
+
+CHECKED ON THE 3D MODEL
+-----------------------
+
+- Edges: 1.3 mm. The minimum is 1 mm and the advice for this size is 1.5 to 2 mm. JLC3DP may
+  ask a question when it reviews the file.
+- Length for the battery: 36.2 mm for a 36 mm battery. Measure yours.
+
+
+WHEN IT ARRIVES
+---------------
+
+- Nothing sharp may touch the battery. It must lie in place without being pinched. If it is
+  pinched, file the edges first.
+- It takes 3 countersunk M3×8 screws.

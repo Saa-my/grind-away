@@ -1,0 +1,42 @@
+3-lock-knob
+===========
+
+Knob that locks the hopper on the base. For both hoppers.
+Order it when the top gauge fits.
+Estimated price: $0.30 without shipping or taxes.
+
+
+ORDER ON JLC3DP
+---------------
+
+Site: https://jlc3dp.com/3d-printing-quote
+Send 3-lock-knob.stl and open "Edit Specifications".
+
+Size to check     : about 2.2 x 2.2 x 1.3 cm
+3D Technology     : SLA(Resin)
+Material          : 9600 Resin
+Color             : White
+Surface Finish    : Yes, then Sanding and General Sanding
+Thread            : No
+Package Box       : With JLC3DP Logo, or Blank Box
+Qty               : 1
+Product Desc      : Irregular shape Category then Plastic Knob -HS Code 392690
+
+Remark to paste, on one line:
+Please keep all holes open.
+
+
+CHECKED ON THE 3D MODEL
+-----------------------
+
+- Thickness: 3.3 mm or more.
+- Hex recess: 7.4 mm for a 7 mm screw head.
+
+
+WHEN IT ARRIVES
+---------------
+
+- Seat the head of the M4×25 hex screw in the recess. File it a little if it does not enter.
+  Add a drop of glue if it turns.
+- The resin bends at about 59 °C and dislikes sunlight. Keep it out of the dishwasher. It
+  breaks more easily than nylon, so tighten the screws gently.

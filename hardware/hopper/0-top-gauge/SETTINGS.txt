@@ -1,0 +1,44 @@
+0-top-gauge
+===========
+
+Gauge that checks the top of the grinder. For both hoppers.
+Order it first, together with the other two gauges.
+Estimated price: $2.40 without shipping or taxes.
+
+
+ORDER ON JLC3DP
+---------------
+
+Site: https://jlc3dp.com/3d-printing-quote
+Send 0-top-gauge.stl and open "Edit Specifications".
+
+Size to check     : about 12.2 x 7.6 x 1.9 cm
+3D Technology     : SLA(Resin)
+Material          : 9600 Resin
+Color             : White
+Surface Finish    : Yes, then Sanding and General Sanding
+Thread            : No
+Package Box       : With JLC3DP Logo, or Blank Box
+Qty               : 1
+Product Desc      : Enclosure、Block、Plate、Cylinder、Category then others, and type: Plastic fit test gauge
+
+Remark to paste, on one line:
+Please keep all holes open.
+
+
+CHECKED ON THE 3D MODEL
+-----------------------
+
+- Skin: 2.3 mm. Tube: 2.3 mm at its thinnest.
+- The oval plug underneath follows the recess of the grinder with 1 to 3 mm of play.
+
+
+WHEN IT ARRIVES
+---------------
+
+- Unplug the grinder. Remove the original hopper and put the gauge on the grinder.
+- It must sit flat on the round body without rocking. Its oval plug must enter the recess,
+  its tube must enter the bean hole, and its two holes must meet the threads.
+- Look into the tube. It must touch nothing at the bottom.
+- If one of these fails, write down where. Do not order the rest before the drawing is
+  corrected.

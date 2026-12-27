@@ -1,0 +1,48 @@
+9-auger-doser
+=============
+
+Auger that pushes the beans.
+DO NOT ORDER YET. The nylon is expensive and the choice of material is not final. Measure
+the motor, the battery and the encoder first.
+Estimated price: $2.60 without shipping or taxes.
+
+
+ORDER ON JLC3DP
+---------------
+
+Site: https://jlc3dp.com/3d-printing-quote
+Send 9-auger-doser.stl and open "Edit Specifications".
+
+Size to check     : about 2.4 x 2.4 x 8.0 cm
+3D Technology     : MJF(Nylon)
+Material          : PA12-HP Nylon
+Color             : Black
+Surface Finish    : Yes, then Dyeing and Dyed Black
+Thread            : No
+Package Box       : With JLC3DP Logo, or Blank Box
+Qty               : 1
+Product Desc      : Enclosure、Block、Plate、Cylinder、Category then others, and type: Plastic feed screw
+
+Remark to paste, on one line:
+Please remove all powder from the center bores.
+
+
+CHECKED ON THE 3D MODEL
+-----------------------
+
+- Thread: 1.3 mm at its edge. The minimum is 1 mm and the advice for this size is 1.5 to 2
+  mm. JLC3DP may ask a question when it reviews the file.
+- Shaft hole: 3.2 mm for a 3 mm shaft. With an error of 0.3 mm it can be too tight or too
+  loose.
+- Bearing on the plug: 0.25 mm of clearance, which is little for a part that turns.
+
+
+WHEN IT ARRIVES
+---------------
+
+- Try the motor shaft. If it is too tight, clean the hole by hand and leave the flat alone.
+  If it is too loose, add a drop of glue.
+- Turn it by hand on the front plug (10). If it rubs, sand the pin of the plug.
+- The nylon arrives a little rough. Sand the thread and remove all the dust.
+- No food safety certificate was found for this material. Ask for a written one before
+  coffee touches it.

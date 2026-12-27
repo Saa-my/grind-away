@@ -1,0 +1,48 @@
+8-module-doser
+==============
+
+Body of the doser: auger channel, motor and electronics.
+DO NOT ORDER YET. The nylon is expensive and the choice of material is not final. Measure
+the motor, the battery and the encoder first.
+Estimated price: $72.10 without shipping or taxes.
+
+
+ORDER ON JLC3DP
+---------------
+
+Site: https://jlc3dp.com/3d-printing-quote
+Send 8-module-doser.stl and open "Edit Specifications".
+
+Size to check     : about 14.6 x 7.3 x 7.5 cm
+3D Technology     : MJF(Nylon)
+Material          : PA12-HP Nylon
+Color             : Black
+Surface Finish    : Yes, then Dyeing and Dyed Black
+Thread            : No
+Package Box       : With JLC3DP Logo, or Blank Box
+Qty               : 1
+Product Desc      : Enclosure、Block、Plate、Cylinder、Category then Plastic Enclosure -HS Code 392690
+
+Remark to paste, on one line:
+Please keep all holes open and remove all powder from inside.
+
+
+CHECKED ON THE 3D MODEL
+-----------------------
+
+- About 24 cm² of wall is between 1.0 and 1.25 mm thick. The advice for this size is 2 mm.
+  JLC3DP may ask a question when it reviews the file.
+- The motor space is made for a 36 mm body and a 10 mm shaft. Measure your motor.
+- Opening for the motor: 0.4 mm of clearance on each side, 0.3 mm underneath.
+
+
+WHEN IT ARRIVES
+---------------
+
+- Set 1 M4 brass insert, 8.1 mm long, in the 5.6 mm side hole with a hot iron. This is
+  nylon, so heat is fine.
+- Clean the channel. The auger (9) must turn in it without rubbing. The drawing leaves 1 mm.
+- The plug (2 M3×10 screws) and the cradle (3 countersunk M3×8 screws) cut their own thread.
+  The holes often come out a little small.
+- No food safety certificate was found for this material. Ask for a written one before
+  coffee touches it.

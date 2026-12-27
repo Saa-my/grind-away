@@ -47,10 +47,11 @@ Tools: screwdriver and hex keys, epoxy glue, soldering iron, multimeter, 4.2 mm 
 
 1. Solder everything on the table as drawn, except the battery.
 2. Load the program by USB. The command is in [First start](first-start.md). Unplug the USB cable.
-3. Solder the battery last, and then test.
-4. After the test, unsolder the battery and then the 5 motor wires.
+3. Solder the battery last. Press the knob to start the motor. Do not turn the knob.
+4. Count the turns of the motor shaft during 60 seconds. The program aims for 12.
+5. After the test, unsolder the battery and then the 5 motor wires.
 
-**You should see:** the motor, the knob and the stop work on the table.
+**You should see:** the shaft makes 12 turns in one minute, and a second press stops it. With another number, read the last section of this guide.
 
 ## Step 2. Learn how to glue an insert
 
@@ -89,7 +90,7 @@ Tools: screwdriver and hex keys, epoxy glue, soldering iron, multimeter, 4.2 mm 
 1. If module 8 is nylon, press the M4 insert in with a hot iron.
 2. If module 8 is resin, glue it with epoxy. Never heat resin.
 
-**You should see:** An M4 screw goes in by hand.
+**You should see:** an M4 screw goes in by hand.
 
 ## Step 5. Put the motor in
 
@@ -242,5 +243,7 @@ Tools: screwdriver and hex keys, epoxy glue, soldering iron, multimeter, 4.2 mm 
 ## After the last step
 
 - To pair the doser with the screen, follow [First start](first-start.md).
+- If step 1 did not give 12 turns, correct the program. In `firmware/doser/src/main.cpp`, find the line `IMPULSIONS_TOUR = 14 * 298`. Multiply its result, 4172, by 12, and divide by the turns you counted. Write that number instead of `14 * 298` and load the program again.
+- You do not have to measure how many beans fall per turn. The screen starts from 1.3 g per turn and corrects this value after each dose.
 - To clean it, remove plug 10. The auger comes out from the front. If the motor comes with it, push the motor back in.
 - Keep water away from module 8. Keep the bowl out of the dishwasher.

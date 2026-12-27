@@ -1,0 +1,44 @@
+2-cover
+=======
+
+Part glued to the grinder base. The nose hooks onto it.
+Order it when the base gauge fits, and when you have measured the screen and the encoder you
+received.
+Estimated price: $3.40 without shipping or taxes.
+
+
+ORDER ON JLC3DP
+---------------
+
+Site: https://jlc3dp.com/3d-printing-quote
+Send 2-cover.stl and open "Edit Specifications".
+
+Size to check     : about 4.2 x 11.3 x 4.0 cm
+3D Technology     : SLA(Resin)
+Material          : JLC Black Resin
+Color             : Black
+Surface Finish    : Yes, then Sanding and General Sanding
+Thread            : No
+Package Box       : With JLC3DP Logo, or Blank Box
+Qty               : 1
+Product Desc      : Enclosure、Block、Plate、Cylinder、Category then Plastic Enclosure -HS Code 392690
+
+Remark to paste, on one line:
+Please keep all holes open. Visible part: please avoid marks on the outside.
+
+
+CHECKED ON THE 3D MODEL
+-----------------------
+
+- Lip: 1.0 mm at its thinnest. The minimum is 0.8 mm and the advice for this size is 1.5 mm.
+  JLC3DP may ask a question when it reviews the file.
+- Its colour and shine differ a little from the nylon nose.
+
+
+WHEN IT ARRIVES
+---------------
+
+- Put it on the base without tape and check that it follows the shape.
+- Try the hooks of the nose before you glue it.
+- The resin bends between 54 and 65 °C and dislikes sunlight. It breaks more easily than
+  nylon, so tighten the screws gently.

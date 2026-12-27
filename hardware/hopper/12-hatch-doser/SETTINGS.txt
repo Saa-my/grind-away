@@ -1,0 +1,39 @@
+12-hatch-doser
+==============
+
+Hatch that closes the electronics.
+DO NOT ORDER YET. The nylon is expensive and the choice of material is not final. Measure
+the motor, the battery and the encoder first.
+Estimated price: $2.40 without shipping or taxes.
+
+
+ORDER ON JLC3DP
+---------------
+
+Site: https://jlc3dp.com/3d-printing-quote
+Send 12-hatch-doser.stl and open "Edit Specifications".
+
+Size to check     : about 4.2 x 6.9 x 0.5 cm
+3D Technology     : MJF(Nylon)
+Material          : PA12-HP Nylon
+Color             : Black
+Surface Finish    : Yes, then Dyeing and Dyed Black
+Thread            : No
+Package Box       : With JLC3DP Logo, or Blank Box
+Qty               : 1
+Product Desc      : Enclosure、Block、Plate、Cylinder、Category then others, and type: Plastic cover plate
+
+Remark to paste, on one line:
+Please keep the plate flat.
+
+
+CHECKED ON THE 3D MODEL
+-----------------------
+
+- Front edge: 1.6 mm.
+
+
+WHEN IT ARRIVES
+---------------
+
+- It has no screw. The bowl on top holds it.
