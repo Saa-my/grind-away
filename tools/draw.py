@@ -18,7 +18,9 @@ def shot(page, out, w, h, scale=2):
 def page(body, w, h, css=""): return f'<meta charset="utf-8"><style>{FONT}*{{box-sizing:border-box}}body{{margin:0;width:{w}px;height:{h}px;background:#fff;font-family:Barlow,sans-serif}}{css}</style>{body}'
 def svg(g, w, h): return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" font-family="Barlow"><defs>{HEADS}</defs>{g}</svg>'
 JOBS = []
-def save(name, g, w, h): JOBS.append((name, g, w, h)); print("picture", name)
+def save(name, g, w, h):
+    """Queue a picture for docs/img. The name ends in .jpg for photos. Without an ending it becomes a PNG."""
+    JOBS.append((name if name.endswith(".jpg") else name + ".png", g, w, h)); print("picture", name)
 def flush(scale=1.5, most=6000):
     """Photograph the saved pictures. Chrome starts slowly, so each page holds many of them."""
     from PIL import Image
@@ -27,8 +29,8 @@ def flush(scale=1.5, most=6000):
         while JOBS and (not lot or high + JOBS[0][3] <= most): lot.append(JOBS.pop(0)); high += lot[-1][3]
         wide = max(j[2] for j in lot)
         with tempfile.TemporaryDirectory() as d:
-            shot(page("".join(f'<div style="height:{h}px">{svg(g, w, h)}</div>' for _, g, w, h in lot), wide, high), f"{d}/all.png", wide, high, scale); im = Image.open(f"{d}/all.png").convert("RGB"); y = 0
-            for name, _, w, h in lot: im.crop([round(v * scale) for v in (0, y, w, y + h)]).save(IMG / f"{name}.png", optimize=True); y += h
+            shot(page("".join(f'<div style="height:{h}px">{svg(g, w, h)}</div>' for _, g, w, h in lot), wide, high + 4), f"{d}/all.png", wide, high + 4, scale); im = Image.open(f"{d}/all.png").convert("RGB"); y = 0
+            for name, _, w, h in lot: (IMG / name).parent.mkdir(parents=True, exist_ok=True); im.crop([round(v * scale) for v in (0, y, w, y + h)]).save(IMG / name, optimize=True, quality=86); y += h
 
 def text(x, y, t, size=28, colour=INK, anchor="middle", bold=True, halo=False):
     lines = str(t).split("\n"); h = ' stroke="#fff" stroke-width="7" paint-order="stroke" stroke-linejoin="round"' if halo else ""

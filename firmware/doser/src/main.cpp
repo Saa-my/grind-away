@@ -9,7 +9,7 @@
 #include "command.h"
 
 constexpr int BAT = 0, POUSSOIR = 1, BOUTON_A = 21, BOUTON_B = 22, CODEUR = 23, HALL_ALIM = 18, PONT_ACTIF = 16, IN1 = 19, IN2 = 20;
-constexpr float IMPULSIONS_TOUR = 14 * 298;   // TO CALIBRATE: 10 auger turns counted by hand, see docs/7-doser.md
+constexpr float IMPULSIONS_TOUR = 14 * 298;   // TO CALIBRATE: 10 auger turns counted by hand, see docs/guide-doser.md
 constexpr uint32_t VEILLE_MS = 180000, APPAIRAGE_MS = 30000;
 
 Commande commande(IMPULSIONS_TOUR);
