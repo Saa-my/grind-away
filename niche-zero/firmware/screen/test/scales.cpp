@@ -67,7 +67,7 @@ int main() {
 
   // each protocol has somewhere to read, and each command respects its own format
   for (int k = 1; k < NB_PROTOS; k++) { bool lu = false; for (const Gatt &g : GATTS) lu |= (int)g.p == k; assert(lu); }
-  int nBat = 0; for (const Commande &c : COMMANDES) {
+  int nBat = 0; for (const Envoi &c : COMMANDES) {
     assert(c.n && c.n <= sizeof c.d); bool ecrit = false; for (const Gatt &g : GATTS) ecrit |= g.p == c.p && (c.surLecture || g.ecrit); assert(ecrit); nBat += c.repete;
     uint8_t s = 0, x = 0; for (int i = 0; i < c.n - 1; i++) { s += c.d[i]; x ^= c.d[i]; }
     if (c.p == Proto::DIFLUID) assert(c.d[4] == c.n - 6 && s == c.d[c.n - 1]);

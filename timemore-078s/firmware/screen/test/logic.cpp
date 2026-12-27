@@ -4,6 +4,7 @@
 #include <cstdio>
 #include <algorithm>
 #include <new>
+#include <vector>
 #include <initializer_list>
 #include "../../doser/include/command.h"
 #include "views.h"
@@ -20,6 +21,10 @@ struct Banc {
   float vitesse(float v) const { float u = inverse ? 1 - v : v; return (800 + 600 * (u - kBas) / (kHaut - kBas)) * glisse; }
   void neuve() { a.r.impTour = a.r.dLent = a.r.dVite = a.r.hzVite = 0; a.charge(); }
   void redemarre() { Reglages r = a.r; a.~Appli(); new (&a) Appli; a.r = r; a.charge(); k = false; }
+  // Bluetooth scale: ten rounded readings per second, late, sometimes in packets
+  bool sansFil = false, lien = true, muet = false; uint32_t rafale = 100; float lisse = 0, tareBt = 0; std::vector<float> attente;
+  void bluetooth() { sansFil = a.x.actif = true; lisse = masse; a.charge(); }
+  void coupeLien() { lien = false; attente.clear(); a.b.perd(); }
   Banc() { a.r.impTour = IMP; a.r.dLent = .2f; a.r.dVite = .75f; a.r.hzVite = 1400 * IMP / 60; a.charge(); a.b.pas = a.r.pas[0] = .001f; dos.d.regle(12); }
   void original() { marche = !marche; contacts++; }
   float alea() { float s = 0; for (int k = 0; k < 12; k++) { gr = gr * 1664525 + 1013904223; s += (gr >> 16) / 65536.f; } return s - 6; }
@@ -36,7 +41,12 @@ struct Banc {
       tr += ((marche ? vitesse(k ? filtre : curseur()) : 0) - tr) * .004f;
       if (marche) { trHaut = std::fmax(trHaut, tr); if (a.m.etat == EtatMoulin::MARCHE && a.m.duree > 3000) trBas = std::fmin(trBas, tr); }
       phase += tr / 60 * IMP * .002; if (phase >= 1) { int k = (int)phase; phase -= k; if (!hallMort) { n += k; us = t * 1000 - (uint32_t)(phase / (tr / 60 * IMP) * 1e6); } }
-      if (hx) { a.b.cadence = 10; vu += (masse + (t < choc ? 8 : 0) - vu) * .013f; if (t % 100 == 0 && i2c) a.b.mesure((int32_t)((vu + alea() * (.05f + (tr > 50 ? vib : 0))) * 1000) + 5000, t, !a.m.tourne()); }
+      if (t % 10 == 0) lisse += (masse + (t < choc ? 8 : 0) - lisse) * .04f;
+      if (sansFil) {
+        if (lien && !muet && t % 100 == 0) attente.push_back(roundf((lisse - tareBt + alea() * .03f) * 10) / 10);
+        if (t % rafale == 0) { for (float g : attente) a.b.mesure((int32_t)lroundf(g / Externe::PAS), t, !a.m.tourne()); attente.clear(); }
+      }
+      else if (hx) { a.b.cadence = 10; vu += (masse + (t < choc ? 8 : 0) - vu) * .013f; if (t % 100 == 0 && i2c) a.b.mesure((int32_t)((vu + alea() * (.05f + (tr > 50 ? vib : 0))) * 1000) + 5000, t, !a.m.tourne()); }
       else if (t % 12 == 0 && i2c && vib > 0) a.b.mesure((int32_t)((masse + (t < choc ? 8 : 0) + alea() * (.02f + (tr > 50 ? vib : 0))) * 1000) + 5000, t, !a.m.tourne());
       else if (t % 12 == 0 && i2c) a.b.mesure((int32_t)((masse + (t / 12 % 2 ? .01f : -.01f)) * 1000) + 5000, t, !a.m.tourne());
       if (t % 20 == 0) {
@@ -156,5 +166,29 @@ int main() {
     printf("%s at %d rpm: %.2f g worst after 3 doses; learned at %d then changed before the dose %+.2f g, changed while grinding %+.2f g\n", dos ? "doser" : "grinder", v, stab, m, apres, route); fflush(stdout);
   }
   { Banc b; Appli &a = b.a; pret(b, true); b.appui(); for (int k = 0; k < 4000 && a.cycle != Cycle::PURGE; k++) b.va(100); float d = a.r.delai[1], g = a.r.gTour; b.va(1000); b.appui(); fini(b, 30); assert(!b.marche && a.r.delai[1] == d && a.r.gTour == g); puts("stopped by hand while emptying: nothing learned"); }
+  // --- Bluetooth scale
+  auto pretBt = [&](Banc &b) { pret(b, false); b.a.x.actif = true; b.bluetooth(); b.va(3000); };
+  for (int v : {800, 1100, 1400}) for (uint32_t f : {100, 300, 600}) { Banc b; Appli &a = b.a; a.r.vitesse = v; pretBt(b); b.rafale = f; float u, p; doses(b, u, p);
+    printf("Bluetooth scale, %d rpm, packets every %u ms: 1st dose %+.2f g, then %.2f g worst\n", v, (unsigned)f, u, p); assert(p < .6f && a.x.doses > 2 && a.r.doses[0] == 0 && a.r.delai[0] == 1); }      // what the wired scale has learned does not change
+  auto perte = [&](auto casse, uint32_t max) { Banc b; Appli &a = b.a; pretBt(b); b.a.r.dose = 300; b.appui(); b.va(9000); assert(b.marche && a.p.parti); int n = b.contacts;
+    casse(b); b.va(max); assert(E(FREINE) || E(ARRET)); assert(!strcmp(a.message, "Weight lost: stopped")); b.va(6000); assert(!b.marche && E(ARRET) && b.contacts == n + 1);
+    b.muet = false; b.lien = true; b.tareBt = 0; b.va(30000); assert(!b.marche && b.contacts == n + 1); };                                                                  // the scale is back: nothing restarts
+  perte([](Banc &b) { b.muet = true; }, 1800); perte([](Banc &b) { b.coupeLien(); }, 200); perte([](Banc &b) { b.tareBt = b.masse; }, 1800); perte([](Banc &b) { b.masse -= 200; }, 1800);
+  puts("Bluetooth weight silent, cut, tared on the scale or cup removed: motor stopped, never started again");
+  { Banc b; pretBt(b); b.appui(); b.va(300); b.muet = true; b.va(9000); assert(!b.marche && b.a.m.etat == EtatMoulin::ARRET); }                                              // silent before the first coffee
+  { Banc b; Appli &a = b.a; pretBt(b); b.coupeLien(); b.va(2000); b.appui(); b.va(5000); assert(b.marche && !strcmp(a.message, "No scale: stop by hand")); b.appui(); b.va(5000); assert(!b.marche); }
+  { Banc b; Appli &a = b.a; pretBt(b); b.masse = 150; b.va(3000); b.original(); b.va(2000); assert(a.cycle == Cycle::POIDS); fini(b, 120); assert(!b.marche && std::fabs(b.masse - 168) < 2); }   // red button: same cycle
+  const uint8_t M1[6] = {1, 2, 3, 4, 5, 6}, M2[6] = {9, 2, 3, 4, 5, 6};
+  auto cherche = [](Banc &b) { b.va(2000); b.appui(2300); b.a.molette(L_SOURCE, b.t); b.appui(); assert(b.a.vue == Vue::RECHERCHE); };
+  { Banc b; Appli &a = b.a; cherche(b); a.trouve("BOOKOO_SC 12", 0, M1); a.trouve("LUNAR-1", 1, M2); a.trouve("JBL Flip", 1, M2); assert(a.liste.n == 2); a.molette(2, b.t); b.appui();
+    assert(a.redemarre && a.choix.actif && a.choix.p == Proto::ACAIA && a.choix.type == 1 && !memcmp(a.choix.mac, M2, 6) && !a.x.actif); int n = b.contacts; b.appui(); b.va(2000); assert(b.contacts == n); }   // waiting for the restart: no start of the motor
+  { Banc b; cherche(b); b.appui(800); assert(b.a.redemarre && !b.a.choix.actif); }                                                                                           // the restart switches Bluetooth off
+  { Banc b; b.bluetooth(); cherche(b); b.a.molette(9, b.t); b.appui(); assert(!b.a.redemarre && b.a.vue == Vue::MENU); }                                                     // the same Bluetooth scale is kept
+  { Banc b; b.bluetooth(); cherche(b); b.appui(); assert(b.a.redemarre && !b.a.choix.actif); }                                                                              // "Wired scale"
+  { Banc b; Appli &a = b.a; b.bluetooth(); b.va(2000); b.appui(2300); a.molette(L_BALANCE, b.t); b.appui(); assert(a.vue == Vue::MENU && !strcmp(a.message, "Not needed") && a.r.pas[0] == .001f); }
+  // Doser and Bluetooth scale: one or the other, they would share the same antenna
+  { Banc b; Appli &a = b.a; a.r.avecDoseur = a.r.appaire = true; assert(a.radio()); cherche(b); assert(!a.radio()); }
+  { Banc b; Appli &a = b.a; a.r.avecDoseur = a.r.appaire = true; b.bluetooth(); assert(!a.r.avecDoseur && !a.radio()); b.va(2000); b.appui(2300);
+    for (int i = 0; i < 4; i++) { b.appui(); assert(!a.r.avecDoseur); } a.molette(L_APPAIRAGE, b.t); b.appui(); assert(a.vue == Vue::MENU && !a.radio() && !strcmp(a.message, "Doser: wired scale only")); }
   puts("all good");
 }

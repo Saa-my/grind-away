@@ -1,4 +1,4 @@
-// Screen for the Timemore 078S: Waveshare ESP32-S3-AMOLED-1.91, Grayhill 62AG22 encoder, HX711 or NAU7802 scale, link board.
+// Screen for the Timemore 078S: Waveshare ESP32-S3-AMOLED-1.91, Grayhill 62AG22 encoder, HX711, NAU7802 or Bluetooth scale, link board.
 #include <Arduino.h>
 #include <Preferences.h>
 #include <WiFi.h>
@@ -8,6 +8,7 @@
 #include <esp_now.h>
 #include <esp_task_wdt.h>
 #include <esp_wifi.h>
+#include "bluetooth.h"
 #include "views.h"
 
 constexpr int CODEUR_A = 10, CODEUR_B = 11, POUSSOIR = 12, CONTACT = 13, VITESSE = 14, HALL = 15, SDA_ = 16, SCL_ = 21, PRISE = 4;
@@ -68,6 +69,10 @@ bool ouvreBalance() {
       && ecrit(0x00, 0x96);                 // continuous readings
 }
 void balance(uint32_t t) {
+  static bool sansFil = false;
+  if (!sansFil && (a.x.actif || a.vue == Vue::RECHERCHE)) { sansFil = true; ble::lance(a.x); }      // radio() has already switched off the link to the doser
+  if (sansFil) { xSemaphoreTake(verrou, portMAX_DELAY); ble::suit(a, t); xSemaphoreGive(verrou); }
+  if (a.x.actif) return;
   static bool ouverte = false, hx = false; static uint32_t essai = 0, vu = 0;
   if (!ouverte) {
     if ((t - essai < 1500 && essai) || a.m.tourne()) return;
@@ -153,6 +158,7 @@ void setup() {
   ledcAttach(VITESSE, PWM_HZ, PWM_BITS);
   pinMode(POUSSOIR, INPUT_PULLUP); pinMode(CODEUR_A, INPUT); pinMode(CODEUR_B, INPUT); pinMode(HALL, INPUT);
   memoire.begin("moulin"); Reglages r; if (memoire.getBytes("r", &r, sizeof r) == sizeof r && r.version == Reglages::VERSION) a.r = r;
+  Externe x; if (memoire.getBytes("s", &x, sizeof x) == sizeof x && x.version == Externe::VERSION && x.p < Proto::NB && x.actif == (x.p != Proto::AUCUN)) a.x = x;
   a.charge();
   verrou = xSemaphoreCreateMutex(); gestes = xQueueCreate(8, sizeof(Geste)); comptes = xQueueCreate(8, sizeof(Recu));
   code = digitalRead(CODEUR_A) << 1 | digitalRead(CODEUR_B);
@@ -172,11 +178,13 @@ void loop() {
     if (n) a.molette(n, t);
     while (xQueueReceive(comptes, &c, 0)) a.recoit(c.c, c.mac, t);
     a.pas(t);
-    bool part = a.aEnvoyer, on = a.radio(), garde = a.aEnregistrer && !a.m.tourne() && t - tMemoire > 3000; Ordre o = a.sortie; Reglages r = a.r;
+    bool part = a.aEnvoyer, on = a.radio(), garde = a.aEnregistrer && !a.m.tourne() && t - tMemoire > 3000, fin = a.redemarre && !a.m.tourne() && t - a.tMessage > 800; Ordre o = a.sortie; Reglages r = a.r; Externe x = fin ? a.choix : a.x;
     a.aEnvoyer = false; if (garde) a.aEnregistrer = false;
     xSemaphoreGive(verrou);
     radio(on); if (part && on) emet(o, r.mac);
     if (garde) { tMemoire = t; memoire.putBytes("r", &r, sizeof r); }
+    if (fin || (garde && x.actif)) memoire.putBytes("s", &x, sizeof x);
+    if (fin) ESP.restart();
   }
   if (t - tImage >= 50) { tImage = t; affiche(t); }
   delay(1);

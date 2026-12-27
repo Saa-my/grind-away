@@ -34,7 +34,7 @@ struct Lien : NimBLEClientCallbacks {
 };
 
 inline void envoie(bool repete) {
-  for (const Commande &k : COMMANDES) if (k.p == x.p && k.repete == repete) {
+  for (const Envoi &k : COMMANDES) if (k.p == x.p && k.repete == repete) {
     NimBLERemoteCharacteristic *c = k.surLecture ? lecture : ecriture;
     if (c) c->writeValue(k.d, k.n, !c->canWriteNoResponse());
     vTaskDelay(pdMS_TO_TICKS(repete ? 20 : 200));
@@ -85,7 +85,7 @@ inline void lance(const Externe &e) {       // once; Wi-Fi modem sleep must alre
   xTaskCreatePinnedToCore(tache, "scale", 8192, nullptr, 3, nullptr, 0);
 }
 inline void suit(Appli &a, uint32_t t) {    // with the lock on a
-  cherche = a.vue == Vue::RECHERCHE && !a.redemarre; permis = !a.m.tourne() && a.cycle == Cycle::REPOS;
+  cherche = a.vue == Vue::RECHERCHE && !a.redemarre; permis = !a.m.tourne() && a.m.etat != EtatMoulin::DEMARRE && a.cycle == Cycle::REPOS;
   Lu l; while (xQueueReceive(lus, &l, 0)) {
     if (isnan(l.g)) { a.b.perd(); continue; }
     if ((int32_t)(l.t - t) > 0) l.t = t;    // it arrived after loop() read the clock

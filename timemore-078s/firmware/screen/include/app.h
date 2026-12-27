@@ -1,6 +1,7 @@
 // What the screen does: gestures, menu, calibrations, cycle with the doser. No hardware needed, tested by test/logic.cpp.
 #pragma once
 #include <stdlib.h>
+#include "ble_scales.h"
 #include "scale.h"
 #include "doser.h"
 #include "link.h"
@@ -37,13 +38,38 @@ struct Reglages {                           // saved as is: change VERSION if th
   float gMoulin = .065f, delai[2] = {1, 2}, retention = .2f; uint8_t doses[2] = {};   // learned at each dose: g per grinder turn, s between the stop order and the end of the fall (grinder alone, doser), g released by the knocker
 };
 
-enum class Vue : uint8_t { PESEE, MENU, REGLAGE, BALANCE, VITESSE, APPAIRAGE };
+struct Externe {                            // the Bluetooth scale, saved apart from Reglages so the wired calibration never changes
+  static constexpr uint16_t VERSION = 1;
+  static constexpr float PAS = .01f;        // its weight is stored in hundredths of a gram
+  uint16_t version = VERSION;
+  bool actif = false;                       // false: wired scale
+  Proto p = Proto::AUCUN;
+  uint8_t type = 0, mac[6] = {};            // address type (public or random), then address
+  char nom[23] = "";
+  uint8_t doses = 0; float delai = 1.3f;    // assumed, then learned: longer than with the wired scale, because the weight arrives late
+};
+struct Recherche {                          // the scales found, in order of arrival
+  static constexpr int N = 8;
+  Externe t[N]; int n = 0;
+  bool ajoute(const char *nom, uint8_t type, const uint8_t *mac) {
+    Proto p = protocole(nom); if (p == Proto::AUCUN || n == N) return false;
+    for (int i = 0; i < n; i++) if (!memcmp(t[i].mac, mac, 6)) return false;
+    Externe &e = t[n++] = Externe(); e.actif = true; e.p = p; e.type = type; memcpy(e.mac, mac, 6);
+    snprintf(e.nom, sizeof e.nom, "%s", nom); for (char *c = e.nom; *c; c++) if (*c < 32 || *c > 126) *c = '?';
+    return true;
+  }
+};
+
+enum class Vue : uint8_t { PESEE, MENU, REGLAGE, BALANCE, VITESSE, APPAIRAGE, RECHERCHE };
 enum class Cycle : uint8_t { REPOS, LANCE, DOSE, POIDS, PURGE, PESE, KNOCKER };
-enum Ligne : uint8_t { L_MODE, L_DOSE, L_SUPPORT, L_BALANCE, L_VITESSE, L_APPAIRAGE, L_TR_DOSEUR, L_RETOUR, NB_LIGNES };
+enum Ligne : uint8_t { L_MODE, L_DOSE, L_SUPPORT, L_BALANCE, L_SOURCE, L_VITESSE, L_APPAIRAGE, L_TR_DOSEUR, L_RETOUR, NB_LIGNES };
 
 struct Appli {
   static constexpr uint32_t PURGE_MS = 6000, SOMBRE_MS = 45000, NOIR_MS = 300000;
   Reglages r;
+  Externe x, choix;                         // the scale in use, and the one to save before the restart
+  Recherche liste;
+  bool redemarre = false;                   // main.cpp saves choix and restarts once the motor is stopped
   Moulin m;
   Balance b;
   Prevision p;
@@ -55,14 +81,23 @@ struct Appli {
   Compte compte; uint32_t tCompte = 0; bool compteVu = false;
   Ordre sortie; bool aEnvoyer = false;      // sortie: the main program sends it, then sets aEnvoyer back to false
 
-  void charge() { m.consigne = r.vitesse; m.impTour = r.impTour; m.dLent = r.dLent; m.dVite = r.dVite; m.hzVite = r.hzVite; b.pas = r.pas[r.support]; }
+  void charge() {
+    m.consigne = r.vitesse; m.impTour = r.impTour; m.dLent = r.dLent; m.dVite = r.dVite; m.hzVite = r.hzVite;
+    b.pas = x.actif ? Externe::PAS : r.pas[r.support];
+    if (!x.actif) return;
+    r.avecDoseur = false;                   // the doser and the Bluetooth scale would share one antenna: one or the other
+    if (b.cadence != 10) { b.cadence = 10; b.tare(0); }                 // once: start from the zero of the scale itself
+  }
+  void trouve(const char *nom, uint8_t type, const uint8_t *mac) {
+    if (vue == Vue::RECHERCHE && liste.ajoute(nom, type, mac) && ligne == liste.n) ligne++;      // "Back" moves down: the highlight stays on it
+  }
   bool doseurVu(uint32_t t) const { return compteVu && t - tCompte < LIAISON_PERDUE_MS; }
-  bool radio() const { return r.avecDoseur || vue == Vue::APPAIRAGE; }
+  bool radio() const { return vue != Vue::RECHERCHE && (r.avecDoseur || vue == Vue::APPAIRAGE); }
   uint16_t doseDixiemes() const { return (uint16_t)(r.dose / r.gTour + .5f); }
   float cible() const { return r.dose / 10.f - r.retention; }          // in the cup before the knocker tap
   float debit() const { return p.debit(toursParSeconde()); }
   // Weight expected if stopped now. Grinder alone: the faster it runs, the longer it takes to stop. Doser: the faster it runs, the faster it empties.
-  float prevu() const { return p.g + debit() * r.delai[r.avecDoseur] * allure(); }
+  float prevu() const { return p.g + debit() * (x.actif ? x.delai : r.delai[r.avecDoseur]) * allure(); }
   float avancement() const { return surPoids && !p.perdue ? p.g / cible() : cycle == Cycle::POIDS ? b.poids() / cible() : compte.dixiemes / (doseDixiemes() + 1.f); }
   bool attendKnocker() const { return cycle == Cycle::KNOCKER && w2 - w1 < .05f; }
   int veille(uint32_t t) const { return t - tActif < SOMBRE_MS ? 0 : t - tActif < NOIR_MS ? 1 : 2; }
@@ -74,12 +109,13 @@ struct Appli {
   }
 
   void molette(int n, uint32_t t) {
-    bool noir = veille(t) == 2; tActif = t; if (noir) return;
+    bool noir = veille(t) == 2; tActif = t; if (noir || redemarre) return;
     switch (vue) {
       case Vue::PESEE:
         if (!m.calibre()) { dit("Calibrate speed first", t); break; }       // the original speed knob still drives
         r.vitesse = m.consigne = borne(r.vitesse + 25 * n, Moulin::TR_MIN, Moulin::TR_MAX); aEnregistrer = true; break;
       case Vue::MENU: ligne = borne(ligne + n, 0, NB_LIGNES - 1); break;
+      case Vue::RECHERCHE: ligne = borne(ligne + n, 0, liste.n + 1); break;
       case Vue::BALANCE: if (etape == 1) masse = borne(masse + 10 * n, 20, 500); break;
       case Vue::REGLAGE:
         aEnregistrer = true;
@@ -91,10 +127,10 @@ struct Appli {
   void geste(Geste g, uint32_t t) {
     if (g == Geste::RIEN) return;
     if (g == Geste::APPUI) { avale = veille(t) == 2; tActif = t; return; }
-    tActif = t; if (avale) return;          // the first press only wakes the screen
+    tActif = t; if (avale || redemarre) return;          // the first press only wakes the screen
     if (g == Geste::TRES_LONG) { if (vue == Vue::PESEE && !m.tourne()) { vue = Vue::MENU; ligne = 0; } return; }
     if (g == Geste::LONG) {
-      if (vue == Vue::PESEE) tare(t); else { m.force = -1; charge(); vue = vue == Vue::MENU ? Vue::PESEE : Vue::MENU; }
+      if (vue == Vue::PESEE) tare(t); else if (vue == Vue::RECHERCHE) source(liste.n + 1, t); else { m.force = -1; charge(); vue = vue == Vue::MENU ? Vue::PESEE : Vue::MENU; }
       return;
     }
     switch (vue) {
@@ -102,6 +138,7 @@ struct Appli {
       case Vue::MENU: choisit(t); break;
       case Vue::REGLAGE: vue = Vue::MENU; break;
       case Vue::APPAIRAGE: vue = Vue::MENU; break;
+      case Vue::RECHERCHE: source(ligne, t); break;
       case Vue::BALANCE:
         if (!b.presente(t)) dit("No scale", t);
         else if (!b.stable) dit("Wait for a steady weight", t);
@@ -117,6 +154,7 @@ struct Appli {
   }
   // after m.pas(), about every 20 ms
   void pas(uint32_t t) {
+    if (x.actif) b.muette = cycle == Cycle::POIDS && p.parti ? 1500 : 5000;      // some scales say nothing while the weight does not change
     if (m.tourne() || cycle != Cycle::REPOS) tActif = t;
     if (b.presente(t) && fabsf(b.poids() - poidsVu) > 1) { poidsVu = b.poids(); tActif = t; }
     if (!m.tourne()) { if (b.stable) { auRepos = b.moyenne; tRepos = t; } else if (t - tRepos > 1500) auRepos = b.moyenne; }
@@ -163,9 +201,9 @@ struct Appli {
         else if (m.etat == EtatMoulin::ARRET && t - tEtape > 2000 && b.presente(t) && b.pas > 0 && b.stable) {
           w1 = w2 = b.poids();
           if (coupe && qCoupe > .05f) {
-            float &d = r.delai[r.avecDoseur], vu = (w1 - gCoupe) / qCoupe;
-            bool loin = r.doses[r.avecDoseur] > 2 && fabsf(vu - d) > .4f * d, ignore = loin && !ecart; ecart = loin;      // a single outlier does not count: beans ran out just before the stop
-            if (vu > -1 && vu < 8 && !ignore) { uint8_t &n = r.doses[r.avecDoseur]; if (n < 4) n++; d = fminf(6, fmaxf(.1f, d + (vu - d) / n)); if (!r.avecDoseur) r.gMoulin += (gptCoupe - r.gMoulin) * .5f; aEnregistrer = true; }
+            uint8_t &n = x.actif ? x.doses : r.doses[r.avecDoseur]; float &d = x.actif ? x.delai : r.delai[r.avecDoseur], vu = (w1 - gCoupe) / qCoupe;
+            bool loin = n > 2 && fabsf(vu - d) > .4f * d, ignore = loin && !ecart; ecart = loin;      // a single outlier does not count: beans ran out just before the stop
+            if (vu > -1 && vu < 8 && !ignore) { if (n < 4) n++; d = fminf(6, fmaxf(.1f, d + (vu - d) / n)); if (!r.avecDoseur) r.gMoulin += (gptCoupe - r.gMoulin) * .5f; aEnregistrer = true; }
           }
           float g = compte.dixiemes ? (w1 + r.retention) * 10 / compte.dixiemes : 0;
           if (complete && g > r.gTour * .5f && g < r.gTour * 2) { r.gTour += (g - r.gTour) * .5f; aEnregistrer = true; }   // no container or container moved: ignored
@@ -227,7 +265,8 @@ private:
     bool avant = p.perdue; p.avance(toursParSeconde(), (t - tSuit) / 1000.f); tSuit = t;
     if (b.mesures != mesuresVues) { p.pese((b.brut - b.zero) * b.pas, b.poids(), (t - tMesure) / 1000.f); mesuresVues = b.mesures; tMesure = t; }
     if (!b.presente(t) || b.sature) p.perdue = true;
-    if (p.perdue && !avant) dit(r.avecDoseur ? "Weight disturbed: dosing by turns" : "Weight disturbed: stop by hand", t);
+    if (p.perdue && !avant) dit(x.actif ? "Weight lost: stopped" : r.avecDoseur ? "Weight disturbed: dosing by turns" : "Weight disturbed: stop by hand", t);
+    if (p.perdue && x.actif) return true;                                            // the link or the zero of the scale is gone: no way to know the dose
     if (!p.perdue) return p.parti && prevu() >= cible();
     if (r.avecDoseur || !b.presente(t) || b.poids() < cible() || b.poids() > cible() + 5) tSous = t;   // fallback without prediction: dose seen for 0.5 s in a row
     return t - tSous > 500;
@@ -236,17 +275,24 @@ private:
     float k = w2 - w1; cycle = Cycle::REPOS;
     if (k > .05f && k < .6f) { r.retention = fminf(.5f, fmaxf(.05f, r.retention + (k - r.retention) * .4f)); aEnregistrer = true; }   // no jump: knocker not tapped, nothing to learn
   }
+  void source(int i, uint32_t t) {           // line of the search view: wired scale, scales found, back
+    bool retour = i > liste.n;
+    if (x.actif && (retour || (i > 0 && !memcmp(liste.t[i - 1].mac, x.mac, 6)))) { vue = Vue::MENU; ligne = L_SOURCE; return; }
+    choix = i > 0 && !retour ? liste.t[i - 1] : Externe();
+    redemarre = true; dit("Restarting", t);  // the radio is set up again for this scale, and only at power-up
+  }
   void choisit(uint32_t t) {
     etape = 0; tEtape = t;
     switch (ligne) {
       case L_MODE:                            // manual, by weight, doser if paired
-        if (r.avecDoseur) r.avecDoseur = r.auPoids = false; else if (!r.auPoids) r.auPoids = true; else if (r.appaire) r.avecDoseur = true; else r.auPoids = false;
+        if (r.avecDoseur) r.avecDoseur = r.auPoids = false; else if (!r.auPoids) r.auPoids = true; else if (r.appaire && !x.actif) r.avecDoseur = true; else r.auPoids = false;
         aEnregistrer = true; break;
-      case L_SUPPORT: r.support ^= 1; b.pas = r.pas[r.support]; aEnregistrer = true; break;
+      case L_SUPPORT: r.support ^= 1; charge(); aEnregistrer = true; break;
       case L_DOSE: case L_TR_DOSEUR: vue = Vue::REGLAGE; break;
-      case L_BALANCE: vue = Vue::BALANCE; break;
+      case L_BALANCE: if (x.actif) dit("Not needed", t); else vue = Vue::BALANCE; break;
+      case L_SOURCE: vue = Vue::RECHERCHE; ligne = liste.n = 0; if (x.actif) liste.ajoute(x.nom, x.type, x.mac); break;
       case L_VITESSE: vue = Vue::VITESSE; break;
-      case L_APPAIRAGE: vue = Vue::APPAIRAGE; break;
+      case L_APPAIRAGE: if (x.actif) dit("Doser: wired scale only", t); else vue = Vue::APPAIRAGE; break;
       default: vue = Vue::PESEE;
     }
   }

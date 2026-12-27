@@ -46,7 +46,7 @@ inline void vuePesee(const Appli &a, uint32_t t, Liste &l) {
 }
 
 inline void vueMenu(const Appli &a, uint32_t t, Liste &l) {
-  static const char *const NOMS[NB_LIGNES] = {"Mode", "Dose", "Weighing on", "Calibrate scale", "Calibrate speed", "Pair the doser", "Doser speed", "Back"};
+  static const char *const NOMS[NB_LIGNES] = {"Mode", "Dose", "Weighing on", "Calibrate scale", "Scale type", "Calibrate speed", "Pair the doser", "Doser speed", "Back"};
   int haut = a.ligne < 2 ? 0 : a.ligne > NB_LIGNES - 3 ? NB_LIGNES - 5 : a.ligne - 2;
   bool regle = a.vue == Vue::REGLAGE;
   l.pave(8, 6 + (a.ligne - haut) * 40, 520, 38, OMBRE);
@@ -56,6 +56,7 @@ inline void vueMenu(const Appli &a, uint32_t t, Liste &l) {
     if (i == L_DOSE) { dixieme(s, sizeof s, a.r.dose / 10.f); strcat(s, " g"); }
     if (i == L_SUPPORT) strcpy(s, a.r.support ? "Fork" : "Tray");
     if (i == L_BALANCE) strcpy(s, a.b.pas > 0 ? "done" : "to do");
+    if (i == L_SOURCE) strcpy(s, a.x.actif ? "Bluetooth" : "wired");
     if (i == L_VITESSE) strcpy(s, a.r.dLent != a.r.dVite ? "done" : "to do");
     if (i == L_APPAIRAGE) strcpy(s, a.r.appaire ? "paired" : "to do");
     if (i == L_TR_DOSEUR) snprintf(s, sizeof s, "%d rpm", a.r.trDoseur);
@@ -63,6 +64,16 @@ inline void vueMenu(const Appli &a, uint32_t t, Liste &l) {
     l.texte(512, y, PETITE, ici && regle ? AMBRE : ici ? BLANC : GRIS, s, true, f);
   }
   l.texte(24, 214, PETITE, AMBRE, t - a.tMessage < 4000 ? a.message : regle ? "Turn to set, press to confirm" : "");
+}
+
+inline void vueRecherche(const Appli &a, uint32_t t, Liste &l) {
+  int n = a.liste.n + 2, haut = a.ligne > 4 ? a.ligne - 4 : 0;             // five lines at a time
+  l.pave(8, 6 + (a.ligne - haut) * 40, 520, 38, OMBRE);
+  for (int i = haut; i < n && i < haut + 5; i++) {
+    char s[23]; snprintf(s, sizeof s, "%s", i == 0 ? "Wired scale" : i == n - 1 ? "Back" : a.liste.t[i - 1].nom);
+    bool ici = i == a.ligne; l.texte(24, 16 + (i - haut) * 40, PETITE, ici ? BLANC : GRIS, s, false, ici ? OMBRE : 0);
+  }
+  bool mot = t - a.tMessage < 4000 && *a.message; l.texte(24, 214, PETITE, mot ? AMBRE : GRIS, mot ? a.message : "Searching for Bluetooth scales");
 }
 
 inline void vueGuide(const Appli &a, uint32_t t, Liste &l) {
@@ -83,5 +94,5 @@ inline void vueGuide(const Appli &a, uint32_t t, Liste &l) {
 
 inline void compose(const Appli &a, uint32_t t, Liste &l) {
   l.n = 0;
-  if (a.vue == Vue::PESEE) vuePesee(a, t, l); else if (a.vue == Vue::MENU || a.vue == Vue::REGLAGE) vueMenu(a, t, l); else vueGuide(a, t, l);
+  if (a.vue == Vue::PESEE) vuePesee(a, t, l); else if (a.vue == Vue::MENU || a.vue == Vue::REGLAGE) vueMenu(a, t, l); else if (a.vue == Vue::RECHERCHE) vueRecherche(a, t, l); else vueGuide(a, t, l);
 }

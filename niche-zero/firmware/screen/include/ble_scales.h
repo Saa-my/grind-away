@@ -70,8 +70,8 @@ constexpr Gatt GATTS[] = {
 // --- what the scale must receive: once after the connection, in this order, then every REPETE_MS for the lines marked repete.
 // Only starts, grams and signs of life. The tare is always done by the program, so no tare command is ever sent.
 constexpr uint32_t REPETE_MS = 2000;
-struct Commande { Proto p; bool repete, surLecture; uint8_t n, d[20]; }; // surLecture: written to the characteristic that gives the weight
-constexpr Commande COMMANDES[] = {
+struct Envoi { Proto p; bool repete, surLecture; uint8_t n, d[20]; }; // surLecture: written to the characteristic that gives the weight
+constexpr Envoi COMMANDES[] = {
   {Proto::ACAIA, false, false, 20, {0xEF, 0xDD, 0x0B, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x68, 0x3B}},
   {Proto::ACAIA, true, false, 7, {0xEF, 0xDD, 0x00, 0x02, 0x00, 0x02, 0x00}},
   {Proto::ACAIA, true, false, 14, {0xEF, 0xDD, 0x0C, 0x09, 0x00, 0x01, 0x01, 0x02, 0x02, 0x05, 0x03, 0x04, 0x15, 0x06}},
